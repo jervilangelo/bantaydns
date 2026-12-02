@@ -23,7 +23,7 @@ from .validate import covers, load_config, validate_repository
 
 
 OWNER = "jervilangelo/bantaydns"
-MAINTAINER = "bantaydns-maintainer-adult"
+MAINTAINER_CATEGORIES = ("adult", "gambling")
 PERMITTED_HOSTS = {"blocklistproject.github.io", "raw.githubusercontent.com"}
 MAX_BYTES = 64 * 1024 * 1024
 CATEGORIES = {"adult", "gambling", "nsfw"}
@@ -260,16 +260,23 @@ def synchronize(root: Path, tag: str, previous: Path | None, prior_manifest: Pat
                 insert(groups["expanded-combined"], host, subtree, name)
         health[name]["approved"] = cleared
 
-    manual_path = root / "data/maintainer" / f"{MAINTAINER}.txt"
-    maintained, manual_metrics = parse(manual_path.read_bytes(), "domain")
-    for host, subtree in maintained.items():
-        if not allowed(host, subtree, rules):
-            counters["quarantined"] += 1
-            continue
-        counters["maintainer"] += 1
-        insert(groups["global-adult"], host, subtree, MAINTAINER)
-        insert(groups["global-combined"], host, subtree, MAINTAINER)
-        insert(groups["expanded-combined"], host, subtree, MAINTAINER)
+    manual_metrics = Counter()
+    maintainer_hosts = set()
+    maintainer_entries = 0
+    for category in MAINTAINER_CATEGORIES:
+        source = f"bantaydns-maintainer-{category}"
+        manual_path = root / "data/maintainer" / f"{source}.txt"
+        maintained, metrics = parse(manual_path.read_bytes(), "domain")
+        manual_metrics.update(metrics)
+        for host, subtree in maintained.items():
+            if not allowed(host, subtree, rules):
+                counters["quarantined"] += 1
+                continue
+            maintainer_hosts.add(host)
+            maintainer_entries += 1
+            for group in (f"global-{category}", "global-combined", "expanded-combined"):
+                insert(groups[group], host, subtree, source)
+    counters["maintainer"] = len(maintainer_hosts)
     for record in verified:
         host, category = record["domain"], record["category"]
         subtree = record["match_scope"] == "domain-subtree"
@@ -292,7 +299,7 @@ def synchronize(root: Path, tag: str, previous: Path | None, prior_manifest: Pat
         "imported": len(unique_imported),
         "duplicates": sum(h.get("duplicates", 0) for h in health.values()) + manual_metrics["duplicates"]
            + sum(h["approved"] for n,h in health.items() if config["sources"][n]["category"] != "nsfw")
-           + counters["maintainer"] + len(groups["philippine-combined"]) - len(groups["expanded-combined"]),
+           + maintainer_entries + len(groups["philippine-combined"]) - len(groups["expanded-combined"]),
         "invalid": sum(h.get("invalid", 0) for h in health.values()) + manual_metrics["invalid"]}
     old_hosts = set()
     if previous and previous.is_file():
