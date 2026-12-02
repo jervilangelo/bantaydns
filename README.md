@@ -7,7 +7,7 @@
 
 # BantayDNS
 
-**An open-source DNS blocklist tailored to the Philippine digital landscape.**
+**An open-source DNS blocklist tailored to the Filipino digital landscape.**
 
 BantayDNS aims to identify pornography, online gambling, and other website content contrary to biblical standards of morality. It provides a foundation for domain data that developers, researchers, network administrators, and filtering projects can use in their own tools.
 
