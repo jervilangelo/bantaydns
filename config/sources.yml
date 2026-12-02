@@ -244,3 +244,18 @@ sources:
     last_success: null
     reviewed_at: "2026-12-02"
     checksum: null
+  imap-ph-2022:
+    publisher: "iMAP Philippines report authors, hosted by OONI"
+    url: "https://ooni.org/post/2022-state-of-internet-censorship-philippines/"
+    kind: "research"
+    enabled: false
+    license: null
+    license_status: "restricted"
+    permitted_usage: "Historical hostname leads for local review. No clearance for publication or use as verified evidence."
+    attribution: "iMAP Philippines report authors, hosted by OONI"
+    format: "HTML"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null

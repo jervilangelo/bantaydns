@@ -1,8 +1,10 @@
 import hashlib
 from pathlib import Path
+from urllib.error import HTTPError
 
 import pytest
 
+from src import collect
 from src.collect import build_review_batch, collect_source
 from src.collectors.pagcor import parse_warning, registry_rows
 
@@ -56,3 +58,18 @@ def test_registry_extracts_only_designated_columns_and_preserves_subdomains():
 def test_disabled_source_is_rejected_without_fetch():
     with pytest.raises(ValueError, match="not enabled"):
         collect_source(ROOT, "citizenlab-ph")
+
+
+@pytest.mark.parametrize(("status", "attempts"), [(503, 3), (403, 1)])
+def test_fetch_retries_only_transient_http_statuses(monkeypatch, status, attempts):
+    calls = []
+
+    def fail(opener, request, content_type):
+        calls.append(request.full_url)
+        raise HTTPError(request.full_url, status, "fixture error", {}, None)
+
+    monkeypatch.setattr(collect, "read_source", fail)
+    monkeypatch.setattr(collect, "sleep", lambda _: None)
+    with pytest.raises(HTTPError):
+        collect.fetch_source(WARNING_URL, "text/html")
+    assert calls == [WARNING_URL] * attempts

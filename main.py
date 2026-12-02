@@ -17,6 +17,8 @@ def main() -> int:
     commands.add_parser("validate", help="check local configuration, schemas and datasets")
     collect = commands.add_parser("collect", help="emit a manual-review batch from an enabled source")
     collect.add_argument("source_id")
+    review = commands.add_parser("review", help="reconcile local batches into a manual review queue")
+    review.add_argument("batches", type=Path, nargs="+")
     args = parser.parse_args()
 
     try:
@@ -25,10 +27,17 @@ def main() -> int:
         elif args.command == "validate":
             validate_repository(Path(__file__).resolve().parent)
             print("Configuration, schemas and datasets are valid.")
-        else:
+        elif args.command == "collect":
             from src.collect import collect_source
 
             print(json.dumps(collect_source(Path(__file__).resolve().parent, args.source_id), indent=2))
+        else:
+            from datetime import datetime
+            from src.collect import MANILA
+            from src.review import review_queue
+
+            queue = review_queue(Path(__file__).resolve().parent, args.batches, datetime.now(MANILA).date())
+            print(json.dumps(queue, indent=2))
     except (ValueError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1

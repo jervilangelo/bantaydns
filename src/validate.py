@@ -218,6 +218,14 @@ def validate_repository(root: Path) -> None:
             raise ValueError(f"config/settings.yml: trusted source {source_id} must be reviewed and cleared")
         if source.get("candidate_only") or source["kind"] in {"search", "community"}:
             raise ValueError(f"config/settings.yml: {source_id} requires manual review")
+    trusted_ids = set(settings["automation"]["auto_publish"]["trusted_source_ids"])
+    bounds = settings["review"]["source_counts"]
+    for source_id, limits in bounds.items():
+        if source_id not in sources or limits["min"] > limits["max"]:
+            raise ValueError(f"config/settings.yml: invalid review bounds for {source_id}")
+    for category, rules in settings["review"]["categories"].items():
+        if set(rules["trusted_source_ids"]) - (trusted_ids & bounds.keys()):
+            raise ValueError(f"config/settings.yml: {category} review rules require trusted sources with count bounds")
     check_policy(load_config(root / "config/categories.yml"), schemas["domain"].schema)
     for rule in settings["allowlist"]:
         check_hostname(rule["domain"], "config/settings.yml: allowlist")

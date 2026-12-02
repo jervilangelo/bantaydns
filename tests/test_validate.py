@@ -53,7 +53,9 @@ def add_evidence(root, evidence_type, path=EVIDENCE, source_id="test-source"):
 
 
 def set_source(root, kind="official"):
-    sources = {"sources": {"test-source": {
+    path = root / "config/sources.yml"
+    sources = yaml.safe_load(path.read_text(encoding="utf-8"))
+    sources["sources"]["test-source"] = {
         "publisher": "Synthetic source",
         "url": "https://example.org",
         "kind": kind,
@@ -68,8 +70,8 @@ def set_source(root, kind="official"):
         "last_success": None,
         "reviewed_at": "2026-01-02",
         "checksum": None,
-    }}}
-    (root / "config/sources.yml").write_text(yaml.safe_dump(sources), encoding="utf-8")
+    }
+    path.write_text(yaml.safe_dump(sources), encoding="utf-8")
 
 
 def verified_record(**changes):

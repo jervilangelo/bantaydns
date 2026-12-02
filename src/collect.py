@@ -3,6 +3,8 @@
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 from pathlib import Path
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -26,7 +28,21 @@ def fetch_source(url: str, content_type: str) -> bytes:
     if parsed.scheme != "https" or parsed.netloc != "www.pagcor.ph":
         raise ValueError("collector requires an HTTPS endpoint on www.pagcor.ph")
     request = Request(url, headers={"User-Agent": "BantayDNS source review"})
-    with build_opener(NoRedirects()).open(request, timeout=15) as response:
+    opener = build_opener(NoRedirects())
+    for attempt in range(3):
+        try:
+            return read_source(opener, request, content_type)
+        except HTTPError as exc:
+            if exc.code not in {408, 429, 500, 502, 503, 504} or attempt == 2:
+                raise
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        sleep(2 ** attempt)
+
+
+def read_source(opener, request: Request, content_type: str) -> bytes:
+    with opener.open(request, timeout=15) as response:
         if response.headers.get_content_type() != content_type:
             raise ValueError(f"unexpected source content type; expected {content_type}")
         payload = response.read(MAX_BYTES + 1)

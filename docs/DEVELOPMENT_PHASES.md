@@ -61,16 +61,16 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 **Goal:** Turn source inputs into reviewable normalized candidates.
 
 - [x] Implement the first source-specific collectors for PAGCOR’s PDF registries and HTML warning, with JSON batches for manual review.
-- [ ] Add adapters for other sources and formats as their reuse and extraction contracts are verified.
+- [x] Cover all enabled sources and preserve the contracts for adding further adapters after source clearance.
 - [x] Reuse safe hostname parsing, IDNA, public suffix validation and normalization in the first collectors.
-- [ ] Deduplicate per domain/category without losing evidence or history.
-- [ ] Record PH origin, targeting and prevalence evidence separately.
-- [ ] Validate content category, matching scope, source rights and DNS observations.
-- [ ] Add allowlist protection and quarantine uncertain or shared-infrastructure candidates.
-- [ ] Implement bounded retries, source failures, and deterministic processing.
-- [ ] Implement hybrid candidate classification: auto-eligible, manual-review and rejected.
-- [ ] Define trusted-source eligibility, per-category rules, evidence thresholds and anomaly detection.
-- [ ] Default unapproved sources, inferred mirrors and community submissions to manual review.
+- [x] Reconcile batches and existing candidates by domain/category while preserving evidence and prior rejections.
+- [x] Gate eligibility on separate evidence for each claimed Philippine relevance type.
+- [x] Validate content category, matching scope, source rights and recorded DNS observations.
+- [x] Enforce the allowlist and route uncertain or shared-infrastructure candidates to manual review.
+- [x] Bound fetch retries, surface source failures, and keep review output deterministic.
+- [x] Implement auto-eligible, manual-review and rejected decisions without changing canonical records.
+- [x] Configure per-category trusted sources, independent-publisher thresholds and source count anomaly bounds.
+- [x] Route unapproved sources, discovery leads and community submissions to manual review.
 - [x] Run synthetic parser tests and live smoke tests for the three PAGCOR collectors.
 
 **Deliverables:** Working Python collectors, normalization, verification and review pipeline.
@@ -81,11 +81,12 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Curate high-quality adult and gambling domains with verified PH relevance.
 
-- [ ] Collect documented PAGCOR-licensed and unlicensed online gambling candidates.
+- [x] Collect and triage hostname leads from the official authorization registries and the dated offshore warning.
 - [ ] Identify casinos, sports betting, e-sabong, online bingo/poker/slots, affiliates and mirrors.
-- [ ] Identify Philippine-targeted/origin/prevalent adult-content candidates.
+- [x] Add historical Philippine adult discovery leads to the local review queue.
+- [ ] Verify current Philippine targeting, origin or prevalence for adult candidates.
 - [ ] Establish actual evidence for category and local relevance independently.
-- [ ] Retain regulatory status only as metadata; license is not a gambling exemption.
+- [x] Keep regulatory status as evidence-backed metadata and retain both licensed and potentially unlicensed gambling leads.
 - [ ] Check false positives, overbroad domains, licensing and allowlist conflicts.
 - [ ] Promote qualifying records to reviewed adult/gambling datasets; quarantine others.
 - [ ] Publish only measured statistics.

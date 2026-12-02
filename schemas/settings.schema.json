@@ -6,7 +6,8 @@
     "datasets",
     "validation",
     "allowlist",
-    "automation"
+    "automation",
+    "review"
   ],
   "additionalProperties": false,
   "properties": {
@@ -171,6 +172,95 @@
             },
             "require_review_for_conflicts": {
               "const": true
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "categories",
+        "source_counts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "type": "object",
+          "required": [
+            "adult",
+            "gambling"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "adult": {
+              "type": "object",
+              "required": [
+                "minimum_publishers",
+                "trusted_source_ids"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "minimum_publishers": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "trusted_source_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                  }
+                }
+              }
+            },
+            "gambling": {
+              "type": "object",
+              "required": [
+                "minimum_publishers",
+                "trusted_source_ids"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "minimum_publishers": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "trusted_source_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "source_counts": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "min",
+              "max"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1
+              }
             }
           }
         }

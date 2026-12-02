@@ -23,3 +23,17 @@ automation:
     require_all_validation_gates: true
     require_review_for_scope_expansion: true
     require_review_for_conflicts: true
+
+# Review thresholds gate eligibility only. Trusted source lists are opt-in.
+review:
+  categories:
+    adult:
+      minimum_publishers: 2
+      trusted_source_ids: []
+    gambling:
+      minimum_publishers: 2
+      trusted_source_ids: []
+  source_counts:
+    pagcor-gsa: {min: 200, max: 850}
+    pagcor-casinos: {min: 30, max: 150}
+    pagcor-offshore-warning: {min: 5, max: 30}

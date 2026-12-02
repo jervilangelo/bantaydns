@@ -16,6 +16,11 @@ _INVALID_INPUT = re.compile(r"[\s\x00-\x1f\x7f\\]")
 _IP_COMPONENT = re.compile(r"(?:[0-9]+|0x[0-9a-f]+)")
 
 
+def uses_private_suffix(domain: str) -> bool:
+    """Return whether the canonical hostname sits under a PSL private boundary."""
+    return _PUBLIC_SUFFIX(domain).is_private
+
+
 def normalize_domain(value: str) -> str:
     """Return the ASCII hostname, retaining every label above the public suffix."""
     value = value.strip()
