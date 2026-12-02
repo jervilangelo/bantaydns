@@ -1,1 +1,2 @@
 domain,category,subcategory,country,ph_relevance,source_ids,regulatory_status,confidence,first_seen,last_verified,last_dns_check,dns_status,review_status,license_status,match_scope
+pornhub.com,adult,adult-streaming,PH,"[""philippine-prevalent""]","[""pornhub-category"",""pornhub-ph-prevalence""]",not-applicable,high,2026-12-02,2026-12-02,2026-12-02,resolving,verified,cleared,exact-host

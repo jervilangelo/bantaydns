@@ -198,12 +198,12 @@ def dataset_path(root: Path, value: str, directory: str) -> Path:
     return path
 
 
-def validate_repository(root: Path) -> None:
-    """Raise a contextual error for the first invalid contract or dataset record."""
+def validate_repository(root: Path) -> tuple[dict, list[dict], dict[str, dict]]:
+    """Return validated sources, verified records and evidence, or raise a contextual error."""
     root = root.resolve()
     schemas = {
         name: load_schema(root / "schemas" / f"{name}.schema.json")
-        for name in ("candidate", "domain", "evidence", "manifest", "settings", "sources")
+        for name in ("candidate", "domain", "evidence", "manifest", "metadata", "settings", "sources")
     }
     settings = load_config(root / "config/settings.yml")
     check_schema(schemas["settings"], settings, "config/settings.yml")
@@ -259,6 +259,7 @@ def validate_repository(root: Path) -> None:
         used_candidate_evidence.update(record["source_ids"])
 
     used_verified_evidence = set()
+    verified_records = []
     for category, path in verified_paths.items():
         verified_keys = set()
         for record, location in read_records(path, schemas["domain"]):
@@ -269,8 +270,10 @@ def validate_repository(root: Path) -> None:
             linked = check_references(record, verified_evidence, location)
             check_verified(record, linked, sources, settings["allowlist"], location)
             used_verified_evidence.update(record["source_ids"])
+            verified_records.append(record)
 
     if verified_evidence.keys() - used_verified_evidence:
         raise ValueError(f"{evidence_path}: evidence has no verified record reference")
     if pending_evidence.keys() - used_candidate_evidence:
         raise ValueError(f"{pending_evidence_path}: evidence has no candidate record reference")
+    return sources, verified_records, verified_evidence

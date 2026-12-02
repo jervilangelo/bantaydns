@@ -21,7 +21,7 @@ Philippine relevance requires evidence of local origin or operation, intentional
 
 ## Development status
 
-Phases 1–3 are complete for the current source inventory. Phase 4 curation has started with a local adult and gambling review queue. The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The pending and verified CSVs contain headers only. DNS observations, automated discovery, distribution and reports remain planned.
+Phase 4 is complete with a limited reviewed dataset of **1 adult hostname and 2 gambling hostnames**. Phase 5 has started with a local distribution build. The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The public repository contains the reviewed CSVs and their evidence. Other discovery leads stay in the local review queue. Scheduled discovery and a public distribution release remain planned.
 
 | Directory | Purpose |
 | --- | --- |
@@ -48,9 +48,10 @@ python main.py normalize "HTTPS://Sub.Example.COM/path?from=docs#example"
 python main.py validate
 python main.py collect pagcor-gsa > pagcor-gsa.json
 python main.py review pagcor-gsa.json
+python main.py build dataset-2026.12.02.1
 ```
 
-The normalization example returns `sub.example.com`. The collect command fetches an official PAGCOR source. The review command combines one or more local batches, preserves evidence, and reports candidate decisions. Both leave the canonical CSVs unchanged. Invalid hostnames or repository data produce an error and a nonzero exit code.
+The normalization example returns `sub.example.com`. The collect command fetches an official PAGCOR source. The review command combines local batches and reports candidate decisions. The build command creates a versioned local preview with TXT, JSON, CSV, metadata, attribution, and SHA-256 checksums under `dist/`. Consume the hostname arrays and TXT lists using exact matches, or consult metadata for explicit match scope. Rebuilding the same version produces identical files. Use a new revision when inputs change. Invalid hostnames or repository data produce an error and a nonzero exit code.
 
 ```bash
 python -m pip install -r requirements-dev.txt

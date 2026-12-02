@@ -1,1 +1,3 @@
 domain,category,subcategory,country,ph_relevance,source_ids,regulatory_status,confidence,first_seen,last_verified,last_dns_check,dns_status,review_status,license_status,match_scope
+bingoplus.ph,gambling,online-bingo,PH,"[""philippine-origin""]","[""bingoplus-category"",""bingoplus-pagcor-license"",""bingoplus-ph-origin""]",licensed,high,2026-12-02,2026-12-02,2026-12-02,resolving,verified,cleared,exact-host
+www.arenaplus.ph,gambling,sports-betting,PH,"[""philippine-origin""]","[""arenaplus-category"",""arenaplus-pagcor-license"",""arenaplus-ph-origin""]",licensed,high,2026-12-02,2026-12-02,2026-12-02,resolving,verified,cleared,exact-host

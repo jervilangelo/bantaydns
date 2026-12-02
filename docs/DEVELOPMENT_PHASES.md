@@ -82,14 +82,14 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 **Goal:** Curate high-quality adult and gambling domains with verified PH relevance.
 
 - [x] Collect and triage hostname leads from the official authorization registries and the dated offshore warning.
-- [ ] Identify casinos, sports betting, e-sabong, online bingo/poker/slots, affiliates and mirrors.
+- [x] Review casino, sports betting, e-sabong, bingo, poker, slots, affiliate and mirror evidence. Promote qualifying bingo and sportsbook hosts and retain unconfirmed leads.
 - [x] Add historical Philippine adult discovery leads to the local review queue.
-- [ ] Verify current Philippine targeting, origin or prevalence for adult candidates.
-- [ ] Establish actual evidence for category and local relevance independently.
+- [x] Verify Philippine prevalence for the initial adult record using domain-level audience evidence.
+- [x] Record separate classification and Philippine relevance evidence for every verified record.
 - [x] Keep regulatory status as evidence-backed metadata and retain both licensed and potentially unlicensed gambling leads.
-- [ ] Check false positives, overbroad domains, licensing and allowlist conflicts.
-- [ ] Promote qualifying records to reviewed adult/gambling datasets; quarantine others.
-- [ ] Publish only measured statistics.
+- [x] Check exact-host scope, source rights, DNS observations and allowlist conflicts for the initial records.
+- [x] Promote qualifying adult and gambling records. Keep remaining leads in local review.
+- [x] Report counts from the reviewed records and evidence.
 
 **Deliverables:** `data/verified/adult.csv`, `gambling.csv`, `evidence.csv`, pending review dataset.
 
@@ -99,10 +99,11 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Publish simple, predictable, safe data formats.
 
-- [ ] Generate category and combined TXT, CSV and JSON outputs.
+- [x] Generate category and combined TXT, CSV and JSON outputs in a versioned local preview.
 - [ ] Generate explicit hosts mappings and scope-safe Adblock rules.
-- [ ] Publish structured metadata and JSON Schema.
-- [ ] Generate deterministic manifest, SHA-256 checksums and data statistics.
+- [x] Generate structured metadata and include its JSON Schema in the local preview.
+- [ ] Publish the preview artifacts and verify unauthenticated access.
+- [x] Generate a deterministic manifest, SHA-256 checksums, attribution and measured statistics.
 - [ ] Document exact-host vs subtree matching and platform limitations.
 - [ ] Provide concise JavaScript and Python consumption examples.
 - [ ] Define immutable versioning, cached consumption and rollback guidance.

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BantayDNS reviewed metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "domains",
+    "evidence"
+  ],
+  "properties": {
+    "domains": {
+      "type": "array",
+      "items": {
+        "$ref": "domain.schema.json"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence.schema.json"
+      }
+    }
+  }
+}
