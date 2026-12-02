@@ -1,6 +1,8 @@
 # BantayDNS — Master Technical Blueprint
 
-**An open-source DNS blocklist tailored to the Philippine digital landscape.**
+**Safer internet for Filipinos. Built on biblical principles. Open to everyone.**
+
+**Public-facing project description:** BantayDNS is a free, open-source DNS blocklist project designed to identify pornography, online gambling, and other websites that promote content contrary to biblical standards of morality, with a particular focus on the Philippine digital landscape. Through planned automated discovery and community-driven verification, BantayDNS aims to identify newly emerging and widely used websites among Filipino audiences and provide regularly updated, reliable datasets that help developers, organizations, families and individuals create safer online environments. Continuous scanning and distribution are roadmap objectives rather than current capabilities.
 
 Status: proposed architecture / pre-release. Repository: https://github.com/jervilangelo/bantaydns. This specification does not claim that its components have been implemented. The [development phases](DEVELOPMENT_PHASES.md) define delivery gates, with no time estimates.
 
