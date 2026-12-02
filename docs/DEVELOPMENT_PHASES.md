@@ -122,7 +122,7 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 - [ ] Automatically propose approved additions after a source qualifies for trusted automation.
 - [x] Route uncertain or conflicting candidates through local review. Scheduled runs publish only aggregate reports.
 - [x] Run schema, policy and output validation on pull requests and main.
-- [ ] Require maintainer approval for candidate promotions.
+- [x] Require contributor PR checks and review for changes to main, with repository-owner dispatch for publication.
 - [x] Pin workflow actions and isolate write permission in the manually dispatched publish job.
 - [x] Automate deterministic packaging, checksums, immutable publication and statistics from reviewed main.
 - [x] Report additions/removals relative to the previous version and summarize source failures.
@@ -154,10 +154,10 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 **Goal:** Maintain data quality and improve downstream interoperability.
 
 - [ ] Triage contributions, verify new records and resolve false positives.
-- [ ] Re-evaluate domains whose ownership, purpose or DNS state changes.
+- [x] Run the first weekly-workflow DNS and staleness audit. Ownership and purpose checks continue when changes are reported.
 - [ ] Expand reputable Philippine research sources and documented coverage.
 - [x] Measure exact-host overlap against two pinned upstream lists and document comparison limits.
-- [ ] Add tested JSONL, RPZ, dnsmasq and Unbound distributions.
+- [x] Add JSONL, RPZ, dnsmasq and Unbound outputs. Validate resolver syntax with BIND, dnsmasq and Unbound and test scope boundaries with fixtures.
 - [ ] Explore upstream contributions and interoperability improvements.
 - [x] Retain the two categories and use GitHub releases and documentation as the public entry points.
 - [x] Keep source attribution and reuse scopes public and use GitHub-hosted workflows on the public repository.

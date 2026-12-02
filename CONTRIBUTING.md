@@ -13,4 +13,4 @@ python main.py validate
 python main.py build dataset-2000.01.01.1
 ```
 
-Use synthetic fixtures. Keep bulk source snapshots and working review batches local. A maintainer reviews verified-data changes and dispatches the release workflow from `main`. A released version is immutable, so corrections use a new revision. Release notes summarize added and removed hostnames.
+Use synthetic fixtures. Keep bulk source snapshots and working review batches local. Contributor changes to `main` require a passing validation check and review. The repository owner retains administrative access and dispatches the release workflow from `main` after reviewing verified-data changes. A released version is immutable, so corrections use a new revision. Release notes list added and removed hostnames.

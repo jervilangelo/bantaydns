@@ -10,14 +10,13 @@ Choose a specific tag from [dataset releases](https://github.com/jervilangelo/ba
 | `csv/*.csv`, `json/metadata.json`, `jsonl/metadata.jsonl` | Record match scope and classification. JSON metadata includes evidence. |
 | `hosts/*.txt` | IPv4 hosts mappings for explicit hostnames. This cannot express a subtree or guaranteed IPv6 behavior. |
 | `adblock/*.txt` | AdGuard DNS filter syntax. An anchored hostname regex blocks an exact hostname. A double-pipe rule blocks the explicitly approved subtree. |
-
-Confirm your consumer’s hostname matching behavior before enabling a new format. Some clients treat bare names as subtrees. The AdGuard DNS file targets DNS filtering syntax, and browser extensions have separate syntax. [AdGuard DNS syntax reference](https://adguard-dns.io/kb/general/dns-filtering-syntax/)
-
 | `rpz/*.zone` | BIND response policy zone data. Load as a local primary zone and opt in to it with `response-policy`. Use `bantaydns.rpz` as the zone name and replace the zone serial when updating an existing deployment. |
 | `dnsmasq/*.conf` | Include with `conf-file`. Exact rules provide A and AAAA sinkhole answers, and `address` covers approved subtrees. |
 | `unbound/*.conf` | Include at the top level. Exact hosts use transparent zones with A and AAAA sinkhole answers. Approved subtrees return NXDOMAIN. |
 
 Resolver-specific files are alternatives. Choose one category file for a deployment. Check precedence against existing policies before applying an update.
+
+Confirm your consumer’s hostname matching behavior before enabling a new format. Some clients treat bare names as subtrees. The AdGuard DNS file targets DNS filtering syntax. Browser extensions have separate syntax. [AdGuard DNS syntax reference](https://adguard-dns.io/kb/general/dns-filtering-syntax/)
 
 ## Local use
 

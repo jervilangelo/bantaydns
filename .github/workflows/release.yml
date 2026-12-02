@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -66,7 +66,17 @@ jobs:
           if [[ -n "$previous" ]]; then
             mkdir previous
             gh release download "$previous" --repo "$REPO" --pattern combined.txt --dir previous
-            python -c 'from pathlib import Path; old=set(Path("previous/combined.txt").read_text().splitlines()); new=set(Path("assets/combined.txt").read_text().splitlines()); print(f"\nChanges since the preceding release\n\n- Added hostnames: {len(new-old)}\n- Removed hostnames: {len(old-new)}")' >> notes.md
+            python - <<'PY' >> notes.md
+          from pathlib import Path
+
+          old = set(Path("previous/combined.txt").read_text().splitlines())
+          new = set(Path("assets/combined.txt").read_text().splitlines())
+          print("\nChanges since the preceding release")
+          for title, changes in (("Added", new - old), ("Removed", old - new)):
+              print(f"\n{title} hostnames ({len(changes)})")
+              for domain in sorted(changes):
+                  print(f"- `{domain}`")
+          PY
           fi
           gh release create "$VERSION" assets/* --repo "$REPO" --target "$GITHUB_SHA" --title "BantayDNS $VERSION" --notes-file notes.md --draft
           gh release edit "$VERSION" --repo "$REPO" --draft=false

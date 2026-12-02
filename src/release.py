@@ -14,7 +14,7 @@ def package_release(root: Path, version: str) -> Path:
     target.mkdir(parents=True, exist_ok=True)
     archive = target / f"{version}.zip"
     with ZipFile(archive, "w") as output:
-        for path in sorted(snapshot.rglob("*")):
+        for path in sorted(snapshot.rglob("*"), key=lambda item: item.relative_to(snapshot).as_posix()):
             if path.is_file():
                 entry = ZipInfo(path.relative_to(snapshot).as_posix(), (1980, 1, 1, 0, 0, 0))
                 entry.create_system = 3
