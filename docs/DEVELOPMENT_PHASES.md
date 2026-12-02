@@ -61,6 +61,9 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 - [ ] Validate content category, matching scope, source rights and DNS observations.
 - [ ] Add allowlist protection and quarantine uncertain or shared-infrastructure candidates.
 - [ ] Implement bounded retries, source failures, and deterministic processing.
+- [ ] Implement hybrid candidate classification: auto-eligible, manual-review and rejected.
+- [ ] Define trusted-source eligibility, per-category rules, evidence thresholds and anomaly detection.
+- [ ] Default unapproved sources, inferred mirrors and community submissions to manual review.
 - [ ] Run critical synthetic fixture tests and a real-data collection smoke test.
 
 **Deliverables:** Working Python collectors, normalization, verification and review pipeline.
@@ -104,18 +107,21 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Operate via GitHub using safe, review-gated automation.
 
-- [ ] Schedule read-only candidate collection via GitHub Actions.
+- [ ] Schedule daily read-only candidate collection via GitHub Actions (08:00 Asia/Manila target).
+- [ ] Implement opt-in auto-publication only for calibrated, explicitly trusted sources passing all gates.
+- [ ] Automatically stage or propose approved additions without broad delete permissions.
+- [ ] Route uncertain or conflicting candidates to a maintainer review queue.
 - [ ] Run schema, policy and output validations on pull requests.
 - [ ] Require maintainer approval for candidate promotions.
 - [ ] Restrict release workflow privileges and pin third-party actions.
 - [ ] Automate deterministic build, checksums, versioned publication and statistics.
 - [ ] Produce added/removed domain change reports and source failure summaries.
 - [ ] Schedule DNS, source reliability and stale-domain reviews.
-- [ ] Test failure preservation and end-to-end release pipeline.
+- [ ] Test failure preservation, anomaly-stop behavior, allowlist safety and end-to-end release pipeline.
 
 **Deliverables:** `collect.yml`, `validate.yml`, `release.yml`, reports and automated maintenance.
 
-**Complete when:** An approved dataset change can reliably publish with no paid infrastructure.
+**Complete when:** Trusted candidates can safely flow to an approved automatic publication path, uncertain candidates require review, and failed scans never corrupt verified data. No paid infrastructure is used.
 
 ## Phase 7 — Public release
 
