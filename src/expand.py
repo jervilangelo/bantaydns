@@ -89,8 +89,8 @@ def parse(payload: bytes, syntax: str) -> tuple[dict[str, bool], Counter]:
             wildcard = field.startswith("*.")
             token = field[2:] if wildcard else field
             try:
-                if wildcard and syntax == "hosts":
-                    raise ValueError("hosts records cannot express wildcards")
+                if (wildcard and syntax != "subtree") or "/" in token or ":" in token:
+                    raise ValueError("hostname or scope is outside the approved source format")
                 hostname = normalize_domain(token)
             except ValueError:
                 counts["invalid"] += 1
