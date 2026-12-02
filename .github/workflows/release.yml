@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: dataset-publish
+  group: bantaydns-dataset
   cancel-in-progress: false
 
 jobs:
@@ -79,4 +79,8 @@ jobs:
           PY
           fi
           gh release create "$VERSION" assets/* --repo "$REPO" --target "$GITHUB_SHA" --title "BantayDNS $VERSION" --notes-file notes.md --draft
-          gh release edit "$VERSION" --repo "$REPO" --draft=false
+          latest=true
+          if [[ -n "$previous" ]] && gh release view "$previous" --repo "$REPO" --json assets --jq '.assets[].name' | grep -Fx website.json; then
+            latest=false
+          fi
+          gh release edit "$VERSION" --repo "$REPO" --draft=false --latest="$latest"

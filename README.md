@@ -24,7 +24,7 @@ Philippine relevance requires evidence of local origin or operation, intentional
 
 ## Development status
 
-The public dataset contains **1 adult hostname and 8 gambling hostnames**, supported by 26 evidence records. This is initial coverage. [Download a versioned dataset](https://github.com/jervilangelo/bantaydns/releases) The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The repository contains the reviewed CSVs and evidence. Scheduled collection produces aggregate summaries, and maintainers review candidates before releasing dataset changes.
+BantayDNS publishes independently verified Philippine lists and wider coverage from maintainer entries and eligible international sources. The website reads the released metadata for the latest counts, sizes, and download options. [BantayDNS website](https://jervilangelo.github.io/bantaydns/) ? [Versioned downloads](https://github.com/jervilangelo/bantaydns/releases)
 
 | Directory | Purpose |
 | --- | --- |

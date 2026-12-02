@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An open-source DNS blocklist tailored to the Philippine digital landscape.">
+  <title>BantayDNS</title>
+  <link rel="icon" href="./branding/favicon.ico">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><nav class="wrap" aria-label="Main">
+    <a href="#home"><img src="./branding/bantaydns-logo.svg" alt="BantayDNS" width="156" height="35"></a>
+    <div><a href="#home">Home</a><a href="#downloads">Downloads</a><a href="#about">About</a><a href="https://github.com/jervilangelo/bantaydns">GitHub</a></div>
+  </nav></header>
+  <main id="main">
+    <section class="hero" id="home"><div class="wrap hero-grid">
+      <div>
+        <h1>An open-source DNS blocklist tailored to the Philippine digital landscape.</h1>
+        <p>A free, continuously maintained DNS blocklist designed to help individuals, families, and communities filter pornography and online gambling websites, including emerging domains relevant to the Philippines.</p>
+        <div class="actions"><a class="button" href="#downloads">Download Blocklist</a><a class="button outline" href="https://github.com/jervilangelo/bantaydns">View on GitHub</a></div>
+      </div>
+      <div class="status">
+        <img src="./branding/bantaydns-icon.svg" alt="BantayDNS monogram" width="60" height="60">
+        <h2>Current dataset</h2>
+        <p id="release-state" aria-live="polite">Loading dataset statistics…</p>
+        <dl id="stats" hidden>
+          <div><dt>Total unique hostnames</dt><dd id="total"></dd></div>
+          <div><dt>Adult</dt><dd id="adult"></dd></div>
+          <div><dt>Gambling</dt><dd id="gambling"></dd></div>
+          <div><dt>Philippine-verified</dt><dd id="philippine_verified"></dd></div>
+        </dl>
+        <p id="updated"></p>
+      </div>
+    </div></section>
+    <section class="wrap section" id="downloads">
+      <div class="intro"><h2>Downloads</h2><p>Choose the coverage and file format for your DNS filtering tool.</p></div>
+      <div class="download-grid">
+        <section class="download" aria-label="Dataset selector">
+          <div class="selects"><label for="dataset">Dataset<select id="dataset" disabled></select></label><label for="format">Format<select id="format" disabled></select></label></div>
+          <dl id="details" hidden></dl>
+          <div class="actions"><a class="button" id="download" hidden>Download Dataset</a><button class="button outline" id="copy" disabled>Copy URL</button></div>
+          <p class="feedback" id="copy-state" role="status"></p>
+          <label for="link" id="link-label" hidden>Subscription URL<input id="link" readonly></label>
+          <p><a href="https://github.com/jervilangelo/bantaydns/releases">Previous releases and checksums</a></p>
+        </section>
+        <section class="compat"><h3>Which format should I use?</h3>
+          <dl><dt>Pi-hole</dt><dd>Use TXT and check how your configuration matches hostnames.</dd><dt>AdGuard Home and compatible DNS tools</dt><dd>Use AdGuard DNS rules for explicit scope. Hosts files cover individual names.</dd><dt>BIND, dnsmasq, Unbound</dt><dd>Choose the resolver’s native format and verify it against your existing local policy.</dd><dt>Custom tools and browser extensions</dt><dd>Use JSON, CSV or JSONL with your own matcher. Extensions have their own import requirements.</dd></dl>
+        </section>
+      </div>
+    </section>
+    <section id="about" class="section about"><div class="wrap text">
+      <h2>About BantayDNS</h2>
+      <p>BantayDNS is a free and open-source DNS blocklist created to help individuals, families, and communities establish healthier boundaries in their digital lives. It focuses on pornography and online gambling, with particular attention to domains relevant to the Philippines.</p>
+      <h3>Our motivation</h3>
+      <p>BantayDNS grew out of a desire to encourage responsible internet use and set boundaries against content and activities contrary to biblical standards of what is good. The project is rooted in Christian convictions and freely available to anyone who finds it useful.</p>
+      <p>Technology alone cannot change the heart, but it can serve as a practical tool for exercising wisdom, self-control, and accountability in our digital lives.</p>
+      <h3>How it works</h3>
+      <p>BantayDNS collects domains from approved sources, normalizes and deduplicates them, checks classification and safeguards, then publishes versioned filtering files through GitHub.</p>
+      <h3>Sources and coverage</h3>
+      <p>The independently verified Philippine datasets retain their own evidence. Expanded coverage combines maintainer-supplied hostnames and eligible international lists. The separate NSFW collection follows upstream classification. Read the <a href="https://github.com/jervilangelo/bantaydns/blob/main/SOURCES.md">source and licensing notes</a>, including credits for <a href="https://github.com/blocklistproject/Lists">The Block List Project</a>, <a href="https://github.com/hagezi/dns-blocklists">HaGeZi</a>, and <a href="https://github.com/StevenBlack/hosts">StevenBlack</a>.</p>
+      <h3>Using a blocklist</h3>
+      <p>BantayDNS supplies dataset files. Filtering requires a compatible DNS application or service configured to use them. DNS filtering has incomplete coverage and can produce false positives.</p>
+      <h3>Contributing</h3>
+      <p><a href="https://github.com/jervilangelo/bantaydns/issues/new?template=domain-submission.yml">Suggest a hostname</a>, <a href="https://github.com/jervilangelo/bantaydns/issues/new?template=false-positive.yml">report a false positive or repurposed domain</a>, or <a href="https://github.com/jervilangelo/bantaydns/blob/main/CONTRIBUTING.md">contribute on GitHub</a>.</p>
+      <p><em>Soli Deo Gloria.</em></p>
+    </div></section>
+  </main>
+  <footer class="wrap">
+    <a href="#home" class="brand"><img src="./branding/bantaydns-icon.svg" width="32" height="32" alt="">BantayDNS</a>
+    <div><a href="https://github.com/jervilangelo/bantaydns">GitHub</a><a href="#about">About</a><a href="#downloads">Downloads</a><a href="https://github.com/jervilangelo/bantaydns/blob/main/LICENSE-DATA">License</a><a href="https://github.com/jervilangelo/bantaydns/blob/main/SOURCES.md">Attribution</a><a href="https://github.com/jervilangelo/bantaydns/issues/new?template=false-positive.yml">Report a false positive</a></div>
+    <em>Soli Deo Gloria.</em>
+  </footer>
+</body>
+</html>

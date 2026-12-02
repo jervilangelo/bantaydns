@@ -1,0 +1,98 @@
+name: Synchronize public datasets
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Optional explicit dataset-YYYY.MM.DD.N tag
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bantaydns-dataset
+  cancel-in-progress: false
+
+jobs:
+  synchronize:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      version: ${{ steps.expand.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - name: Restore the last published source state and build the update
+        id: expand
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REQUESTED_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          mkdir previous
+          gh api "repos/$REPO/releases/latest" > previous/release.json
+          latest="$(jq -r .tag_name previous/release.json)"
+          args=()
+          if jq -e '.assets[] | select(.name == "upstream-state.zip")' previous/release.json >/dev/null; then
+            gh release download "$latest" --repo "$REPO" --pattern website.json --pattern upstream-state.zip --dir previous
+            args+=(--previous previous/upstream-state.zip --previous-metadata previous/website.json)
+          fi
+          gh release list --repo "$REPO" --limit 100 --json tagName > previous/tags.json
+          today="$(TZ=Asia/Manila date +%Y.%m.%d)"
+          prefix="dataset-$today."
+          revision="$(jq -r --arg prefix "$prefix" '[.[] | .tagName | select(startswith($prefix)) | ltrimstr($prefix) | tonumber?] | (max // 0) + 1' previous/tags.json)"
+          version="${REQUESTED_VERSION:-$prefix$revision}"
+          python -m src.expand "$version" "${args[@]}" | tee result.json
+          jq '.' result.json >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$(jq -r '.output' result.json)" != null ]]; then
+            echo "version=$version" >> "$GITHUB_OUTPUT"
+            cd "dist/release/$version"
+            sha256sum --check release-sha256sums.txt
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: steps.expand.outputs.version != ''
+        with:
+          name: expanded-dataset
+          path: dist/release/${{ steps.expand.outputs.version }}/
+          compression-level: 3
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: synchronize
+    if: needs.synchronize.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: expanded-dataset
+          path: assets
+      - name: Publish immutable assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.synchronize.outputs.version }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          (
+            cd assets
+            sha256sum --check release-sha256sums.txt
+            test "$(jq -r .version website.json)" = "$VERSION"
+          )
+          jq -r '.statistics | "Expanded combined: \(.total) unique hostnames\n\n- Adult: \(.adult)\n- Gambling: \(.gambling)\n- Philippine-verified: \(.philippine_verified)\n- Maintainer-supplied: \(.maintainer)\n- Added: \(.added)\n- Removed: \(.removed)"' assets/website.json > notes.md
+          printf '\nGlobal NSFW is distributed separately. The original unprefixed files remain the independently verified Philippine lists. See website.json for download sizes, matching scope and source health.\n' >> notes.md
+          gh release create "$VERSION" assets/* --repo "$REPO" --target "$GITHUB_SHA" --title "BantayDNS $VERSION" --notes-file notes.md --draft
+          gh release edit "$VERSION" --repo "$REPO" --draft=false --latest
+          gh release view "$VERSION" --repo "$REPO" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"

@@ -1,6 +1,6 @@
 # Using a BantayDNS snapshot
 
-Choose a specific tag from [dataset releases](https://github.com/jervilangelo/bantaydns/releases). The archive contains UTF-8 TXT, CSV, JSON, JSONL, Hosts and AdGuard DNS files, plus the manifest, attribution and dated evidence. Revisions from `dataset-2026.12.02.3` also include native resolver formats. Use the category that matches your policy.
+Choose a dataset and matching format on the [downloads page](https://jervilangelo.github.io/bantaydns/#downloads), or choose a specific tag from [dataset releases](https://github.com/jervilangelo/bantaydns/releases). The archive contains UTF-8 TXT, CSV, JSON, JSONL, Hosts and AdGuard DNS files, plus the manifest, attribution and dated evidence. Revisions from `dataset-2026.12.02.3` also include native resolver formats. Use the category that matches your policy.
 
 ## Matching and file formats
 
@@ -43,3 +43,5 @@ print(normalize_domain("https://sub.example.com/path") in names)
 Download the archive and `archive.sha256` from the same trusted pinned release. Check the archive hash before extraction, then run `sha256sum -c SHA256SUMS` in the extracted directory or verify each entry with your platform’s SHA-256 utility. The manifest provides per-file sizes, hashes, unique-hostname counts and source attributions. Keep the prior verified snapshot and switch your active file only after all checks pass. If a release causes a regression, restore the prior snapshot and report the issue with both version tags. Check for new releases periodically and cache locally between checks.
 
 Dataset tags use `dataset-YYYY.MM.DD.N`, with `N` increasing for further releases that day. Released tags and assets stay immutable. Canonical CSVs can also be inspected at the same tag on GitHub Raw. Always pin a release for applications.
+
+The original unprefixed download names still refer to Philippine-verified coverage. New files are prefixed with the dataset group. Scoped formats carry supported subtree rules; exact-only TXT, JSON and Hosts downloads omit subtree-only records and may be unavailable for a subtree-only dataset. `website.json` lists pinned and latest-release URLs, file sizes, counts and integrity hashes.

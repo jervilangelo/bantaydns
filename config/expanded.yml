@@ -1,0 +1,61 @@
+# Category packs are opt-in. Keep exact hosts separate from explicit upstream subtrees.
+sources:
+  blocklist-project-adult:
+    category: adult
+    format: hosts
+    url: https://blocklistproject.github.io/Lists/porn.txt
+    license: MIT
+    publisher: The Block List Project contributors
+    minimum: 400000
+    maximum: 1600000
+  blocklist-project-gambling:
+    category: gambling
+    format: hosts
+    url: https://blocklistproject.github.io/Lists/gambling.txt
+    license: Unlicense
+    publisher: The Block List Project contributors
+    minimum: 100000
+    maximum: 650000
+  hagezi-nsfw:
+    category: nsfw
+    format: subtree
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/nsfw-onlydomains.txt
+    license: GPL-3.0
+    publisher: HaGeZi and contributors
+    minimum: 30000
+    maximum: 250000
+  stevenblack-adult:
+    category: adult
+    format: hosts
+    url: https://raw.githubusercontent.com/StevenBlack/hosts/master/extensions/porn/bigdargon/hosts
+    license: MIT
+    publisher: BigDargon hostsVN via StevenBlack
+    minimum: 1
+    maximum: 150000
+  stevenblack-gambling:
+    category: gambling
+    format: hosts
+    url: https://raw.githubusercontent.com/StevenBlack/hosts/master/extensions/gambling/bigdargon/hosts
+    license: MIT
+    publisher: BigDargon hostsVN via StevenBlack
+    minimum: 1
+    maximum: 150000
+protected:
+  - google.com
+  - facebook.com
+  - youtube.com
+  - microsoft.com
+  - apple.com
+  - github.com
+  - cloudflare.com
+  - wikipedia.org
+  - who.int
+  - un.org
+  - paypal.com
+  - gcash.com
+  - maya.ph
+  - pagcor.ph
+  - pagcorguarantee.ph
+  - bdo.com.ph
+  - bpi.com.ph
+  - medlineplus.gov
