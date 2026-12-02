@@ -1,10 +1,14 @@
 # BantayDNS
 
-**An open-source DNS blocklist tailored to the Philippine digital landscape.**
+**Safer internet for Filipinos. Built on biblical principles. Open to everyone.**
 
 Philippine-focused · Developer-first · Community-driven · Open-source
 
-BantayDNS is an independent domain dataset project that aims to collect, classify, validate and distribute domains originating from, targeting, or demonstrably prevalent among Filipino audiences. Grounded in biblical standards of morality, its initial categories are pornography and all forms of online gambling, including PAGCOR-licensed platforms. Inclusion does not imply illegal operation.
+BantayDNS is a free, open-source DNS blocklist project designed to identify pornography, online gambling, and other websites that promote content contrary to biblical standards of morality, with a particular focus on the Philippine digital landscape.
+
+Through planned automated discovery and community-driven verification, BantayDNS aims to identify newly emerging and widely used websites among Filipino audiences, providing regularly updated, reliable datasets that help developers, organizations, families, and individuals create safer online environments. **Automated monitoring and continuous distribution are planned and not yet operational.**
+
+Initial classification covers pornography and all forms of online gambling, including PAGCOR-licensed platforms. Inclusion does not imply illegal operation. Other categories require explicit, reviewable policies.
 
 The data is intended for developers, researchers, network administrators, families, institutions and filtering projects, regardless of religious affiliation. Consumers decide which categories to use and how to enforce them. BantayDNS is a data provider, not a DNS resolver or filtering application.
 
