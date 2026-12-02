@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BantayDNS domain record",
+  "type": "object",
+  "required": [
+    "domain",
+    "category",
+    "subcategory",
+    "country",
+    "ph_relevance",
+    "source_ids",
+    "regulatory_status",
+    "confidence",
+    "first_seen",
+    "last_verified",
+    "last_dns_check",
+    "dns_status",
+    "review_status",
+    "license_status",
+    "match_scope"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "domain": {
+      "type": "string",
+      "maxLength": 253,
+      "pattern": "^[a-z0-9-]+(?:\\.[a-z0-9-]+)+$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "adult",
+        "gambling"
+      ]
+    },
+    "subcategory": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "country": {
+      "type": "string",
+      "enum": [
+        "PH"
+      ]
+    },
+    "ph_relevance": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "philippine-origin",
+          "philippine-targeted",
+          "philippine-prevalent"
+        ]
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+      },
+      "description": "Stable evidence IDs for this domain and category."
+    },
+    "regulatory_status": {
+      "type": "string",
+      "enum": [
+        "licensed",
+        "unlicensed",
+        "unknown",
+        "not-applicable"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "first_seen": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "last_verified": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "last_dns_check": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "dns_status": {
+      "type": "string",
+      "enum": [
+        "resolving",
+        "nxdomain",
+        "no-data",
+        "temporary-error",
+        "unknown"
+      ]
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "verified",
+        "rejected",
+        "retired"
+      ]
+    },
+    "license_status": {
+      "type": "string",
+      "enum": [
+        "cleared",
+        "restricted",
+        "pending"
+      ]
+    },
+    "match_scope": {
+      "type": "string",
+      "enum": [
+        "exact-host",
+        "domain-subtree"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "adult"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "pornography",
+              "adult-streaming",
+              "explicit-subscription",
+              "pornographic-forum",
+              "explicit-distribution",
+              "adult-affiliate",
+              "ai-pornography"
+            ]
+          },
+          "regulatory_status": {
+            "type": "string",
+            "enum": [
+              "not-applicable"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "gambling"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "type": "string",
+            "enum": [
+              "online-casino",
+              "sports-betting",
+              "e-sabong",
+              "online-bingo",
+              "online-poker",
+              "online-slots",
+              "online-lottery-betting",
+              "cryptocurrency-gambling",
+              "gambling-affiliate",
+              "gambling-mirror",
+              "other-online-gambling"
+            ]
+          },
+          "regulatory_status": {
+            "type": "string",
+            "enum": [
+              "licensed",
+              "unlicensed",
+              "unknown"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

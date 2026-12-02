@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BantayDNS evidence record",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "domain",
+    "category",
+    "source_id",
+    "source_url",
+    "source_record_locator",
+    "observed_at",
+    "retrieved_at",
+    "evidence_type",
+    "claim",
+    "license_status",
+    "review_note"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+    },
+    "domain": {
+      "type": "string",
+      "maxLength": 253,
+      "pattern": "^[a-z0-9-]+(?:\\.[a-z0-9-]+)+$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "adult",
+        "gambling"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^\\s/]+"
+    },
+    "source_record_locator": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": [
+        "classification",
+        "philippine-origin",
+        "philippine-targeted",
+        "philippine-prevalent",
+        "regulatory-licensed",
+        "regulatory-unlicensed",
+        "scope-review",
+        "discovery-lead"
+      ]
+    },
+    "claim": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "license_status": {
+      "type": "string",
+      "enum": [
+        "cleared",
+        "restricted",
+        "pending"
+      ]
+    },
+    "review_note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

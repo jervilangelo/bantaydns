@@ -1,73 +1,71 @@
+<p align="center">
+  <img src="assets/branding/bantaydns-logo.svg" alt="BantayDNS" width="360">
+</p>
+
 # BantayDNS
 
-**Safer internet for Filipinos. Built on biblical principles. Open to everyone.**
+**An open-source DNS blocklist tailored to the Philippine digital landscape.**
 
-Philippine-focused · Developer-first · Community-driven · Open-source
-
-BantayDNS is a free, open-source DNS blocklist project designed to identify pornography, online gambling, and other websites that promote content contrary to biblical standards of morality, with a particular focus on the Philippine digital landscape.
-
-Through planned automated discovery and community-driven verification, BantayDNS aims to identify newly emerging and widely used websites among Filipino audiences, providing regularly updated, reliable datasets that help developers, organizations, families, and individuals create safer online environments. **Automated monitoring and continuous distribution are planned and not yet operational.**
-
-Initial classification covers pornography and all forms of online gambling, including PAGCOR-licensed platforms. Inclusion does not imply illegal operation. Other categories require explicit, reviewable policies.
-
-The data is intended for developers, researchers, network administrators, families, institutions and filtering projects, regardless of religious affiliation. Consumers decide which categories to use and how to enforce them. BantayDNS is a data provider, not a DNS resolver or filtering application.
-
-## Status
-
-**Planning / pre-release.** No verified dataset, working collectors, automated workflows or public distribution files have been published as part of this documentation package. Coverage and compatibility claims will be based on actual results.
+BantayDNS aims to identify pornography, online gambling, and other website content contrary to biblical standards of morality. It provides a foundation for domain data that developers, researchers, network administrators, and filtering projects can use in their own tools.
 
 ## Scope
 
-| Dataset | Coverage |
-|---|---|
-| Adult | Pornography, explicit-content platforms and dedicated affiliates |
-| Gambling | Licensed and unlicensed online gambling, betting, e-sabong, casinos, lotteries, dedicated affiliates and mirrors |
-| Combined | Union of verified adult and gambling records |
-| Metadata | Classification, Philippine relevance, evidence and review status |
+| Category | Coverage |
+| --- | --- |
+| Adult | Dedicated pornography sites, explicit streaming and subscriptions, forums, distributors, and affiliates |
+| Gambling | Licensed and unlicensed online casinos, sports betting, e-sabong, bingo, poker, slots, lottery betting, cryptocurrency gambling, and dedicated affiliates and mirrors |
 
-Legitimate medical, educational, recovery, government and shared infrastructure domains are excluded from blanket blocking. A PAGCOR license is metadata, not an exemption.
+PAGCOR authorization is recorded as metadata. Licensed gambling remains in scope. Government and regulatory sites, legitimate education and health resources, addiction recovery services, banking and payments, and shared or general-purpose infrastructure are protected from blanket blocking.
 
-## Planned developer access
+Philippine relevance requires evidence of local origin or operation, intentional targeting of Filipino audiences, or significant use among Filipino audiences. A `.ph` suffix or local accessibility alone cannot establish relevance.
 
-Once released, datasets will be accessible without an account or API key. The planned base URL is `https://raw.githubusercontent.com/jervilangelo/bantaydns/main/dist/` (not yet operational).
+## Development status
 
-| Planned path | Format |
-|---|---|
-| `domains/{adult,gambling,combined}.txt` | One hostname per line |
-| `json/{adult,gambling,combined}.json` | Domain arrays |
-| `json/metadata.json` | Structured records |
-| `csv/combined.csv` | Research records |
-| `hosts/combined.txt` | Hosts mappings |
-| `adblock/combined.txt` | Compatible filter rules |
-| `manifest.json`, `SHA256SUMS` | Release information and integrity |
+The Phase 1 technical foundation is available for local use. The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The pending and verified CSVs contain headers only. Source research comes next, with collectors, DNS observations, automated discovery, distribution and reports planned for later phases.
 
-Use versioned releases for reproducibility and cache downloads locally. Advanced DNS formats are planned after the MVP. Matching behavior depends on the consuming platform.
+| Directory | Purpose |
+| --- | --- |
+| `config/` | Classification vocabulary and exclusions, source registry, allowlist, and hybrid discovery settings |
+| `schemas/` | JSON Schemas for domain, candidate, evidence, configuration and the planned release manifest |
+| `data/pending/` and `data/verified/` | Separate candidate and reviewed domain records, each with its own evidence table |
+| `src/` and `tests/` | Normalization, deduplication, local validation and offline tests |
 
-## Roadmap
+CSV array cells use JSON arrays and nullable cells use empty text. The record key is `(domain, category)`. The `source_ids` field points to evidence IDs. Each evidence row has a source ID, a public locator, a dated claim, and a redistribution status. Verified records require evidence for classification and for each Philippine relevance type claimed. DNS status records a separate observation. Match scope is explicit. Subtree scope requires additional review evidence. Unknown sources default to manual review and automatic publication is disabled.
 
-| Phase | Work |
-|---|---|
-| 0 | Branding, logos and marketing |
-| 1 | Project initialization |
-| 2 | Data source research |
-| 3 | Data engineering pipeline |
-| 4 | Initial verified dataset |
-| 5 | Developer distribution |
-| 6 | DevOps and automation |
-| 7 | Public release |
-| 8 | Community and ecosystem expansion |
+## Local setup
 
-## Documentation
+With Python 3.12, run from the repository root.
+
+```bash
+python -m venv .venv
+# macOS and Linux
+source .venv/bin/activate
+# Windows PowerShell instead
+# .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py --help
+python main.py normalize "HTTPS://Sub.Example.COM/path?from=docs#example"
+python main.py validate
+```
+
+The example returns `sub.example.com`. Invalid hostnames or repository data produce an error and a nonzero exit code.
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+## Roadmap and documentation
+
+Branding (Phase 0), project initialization (Phase 1), source research (Phase 2), data engineering (Phase 3), initial verified datasets (Phase 4), developer distribution (Phase 5), automation (Phase 6), public release (Phase 7), and community expansion (Phase 8).
 
 - [Master technical blueprint](docs/MASTER_BLUEPRINT.md)
-- [Development phases and acceptance criteria](docs/DEVELOPMENT_PHASES.md)
+- [Development phases and completion criteria](docs/DEVELOPMENT_PHASES.md)
 
 ## Contributing
 
-Use [GitHub Issues](https://github.com/jervilangelo/bantaydns/issues) to propose sources, domain classifications or corrections when submissions are enabled. Provide hostnames and public evidence, not explicit media, personal browsing data or credentials. Records require review before publication.
+Use GitHub Issues to propose source research, flag a correction, or discuss a classification policy. Provide hostnames and public evidence. Keep explicit media, personal browsing data, and credentials out of submissions. [GitHub Issues](https://github.com/jervilangelo/bantaydns/issues)
 
 ## Licensing
 
-Proposed: MIT for original software and CC0 1.0 for original dataset contributions. Third-party data retains its applicable terms; no unrestricted redistribution is promised until rights are verified and license files are published.
-
-**Built for the Philippines. Open to the world.**
+MIT for original software and CC0 1.0 for original dataset contributions are proposed, pending review and publication of license files. Third-party source material remains subject to its own terms.

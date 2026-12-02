@@ -1,0 +1,38 @@
+# Controlled vocabularies and classification policy.
+adult:
+  pornography: Dedicated pornographic websites.
+  adult-streaming: Dedicated explicit video and live streaming.
+  explicit-subscription: Dedicated paid or subscription explicit-content services.
+  pornographic-forum: Dedicated pornographic forums.
+  explicit-distribution: Dedicated distribution of pornographic material.
+  adult-affiliate: Dedicated adult-content affiliate services.
+  ai-pornography: Dedicated AI-generated pornographic content.
+gambling:
+  online-casino: Online casinos.
+  sports-betting: Online sports betting.
+  e-sabong: Online cockfighting betting.
+  online-bingo: Online bingo.
+  online-poker: Online poker.
+  online-slots: Online slots.
+  online-lottery-betting: Online lottery betting.
+  cryptocurrency-gambling: Cryptocurrency gambling.
+  gambling-affiliate: Dedicated gambling affiliates and promotional sites.
+  gambling-mirror: Verified dedicated gambling mirrors.
+  other-online-gambling: Online gambling without a more specific supported classification.
+ph_relevance:
+  philippine-origin: Documented Philippine origin or operation.
+  philippine-targeted: Documented targeting of Filipino audiences.
+  philippine-prevalent: Documented significant usage among Filipino audiences.
+review_status:
+  pending: Awaiting review.
+  verified: Approved by a reviewer.
+  rejected: Reviewed and declined.
+  retired: Previously verified and withdrawn.
+regulatory_policy: PAGCOR authorization does not exempt gambling domains from classification or inclusion.
+exclusions:
+  - Government and regulatory websites
+  - Legitimate educational and neutral reporting resources
+  - Medical resources and addiction recovery services
+  - Banking and payment infrastructure
+  - Shared hosting, CDN and DNS infrastructure
+  - General-purpose platforms with incidental adult or gambling content

@@ -1,10 +1,8 @@
 # BantayDNS — Master Technical Blueprint
 
-**Safer internet for Filipinos. Built on biblical principles. Open to everyone.**
+**An open-source DNS blocklist tailored to the Philippine digital landscape.**
 
-**Public-facing project description:** BantayDNS is a free, open-source DNS blocklist project designed to identify pornography, online gambling, and other websites that promote content contrary to biblical standards of morality, with a particular focus on the Philippine digital landscape. Through planned automated discovery and community-driven verification, BantayDNS aims to identify newly emerging and widely used websites among Filipino audiences and provide regularly updated, reliable datasets that help developers, organizations, families and individuals create safer online environments. Continuous scanning and distribution are roadmap objectives rather than current capabilities.
-
-Status: proposed architecture / pre-release. Repository: https://github.com/jervilangelo/bantaydns. This specification does not claim that its components have been implemented. The [development phases](DEVELOPMENT_PHASES.md) define delivery gates, with no time estimates.
+BantayDNS aims to identify pornography, online gambling, and other website content contrary to biblical standards of morality, with a focus on the Philippine digital landscape. See the [development phases](DEVELOPMENT_PHASES.md) for the implementation status and delivery gates.
 
 ## 1. Purpose and identity
 
@@ -16,7 +14,7 @@ Core priorities: Philippine specificity; transparent category definitions; evide
 
 ## 2. Phase 0: Branding and marketing specifications
 
-Name: **BantayDNS**. Primary descriptor: *An open-source DNS blocklist tailored to the Philippine digital landscape.* Secondary tagline: *Built for the Philippines. Open to the world.*
+Name: **BantayDNS**. Primary descriptor: *An open-source DNS blocklist tailored to the Philippine digital landscape.*
 
 Proposed branding: shield with DNS nodes, forest green `#173D32`, midnight `#14212B`, ivory `#F5F3EA`, muted gold `#C6A15B`. Favor clean technical typography and designs legible at small sizes. Deliver original SVG master logo, horizontal and stacked variants, monochrome and dark/light versions, favicon, PNG social image, README banner, color/typography guidelines and usage rules. Confirm name and artwork rights before publishing. Do not imply independent validation, official government endorsement or comprehensive national coverage before evidence exists.
 
@@ -69,13 +67,13 @@ bantaydns/
 ├── config/{sources,categories,settings}.yml
 ├── data/
 │   ├── raw/             # only redistributable source snapshots
-│   ├── pending/candidates.csv
+│   ├── pending/{candidates,evidence}.csv
 │   └── verified/{adult,gambling,evidence}.csv
 ├── lists/{custom-adult,custom-gambling,allowlist}.txt
 ├── src/
 │   ├── collectors/{pagcor,ntc,citizenlab,ooni,community}.py
 │   └── {normalize,deduplicate,classify,validate,build,statistics,compare}.py
-├── schemas/{domain,manifest}.schema.json
+├── schemas/{domain,candidate,evidence,manifest,settings,sources}.schema.json
 ├── dist/
 │   ├── domains/
 │   ├── csv/
@@ -99,7 +97,7 @@ bantaydns/
 └── .gitignore
 ```
 
-**`data/verified/` is the source of truth.** All `dist/` files are generated. No manually edited output files. Keep restricted or unneeded raw snapshots out of Git history.
+**`data/verified/` is the source of truth.** Pending and verified evidence are stored separately. In CSV, array fields contain JSON arrays and blank nullable fields represent null. The Phase 1 allowlist lives in `config/settings.yml` and defaults to empty. All `dist/` files are generated. No manually edited output files. Keep restricted or unneeded raw snapshots out of Git history.
 
 ## 6. Candidate source inventory and governance
 
@@ -241,14 +239,14 @@ automation:
   require_source_license_clearance: true
   protect_allowlist: true
   auto_publish:
-    enabled: true
+    enabled: false
     trusted_source_ids: [] # explicitly approved per source after supervised trial
     require_all_validation_gates: true
     require_review_for_scope_expansion: true
     require_review_for_conflicts: true
 ```
 
-Empty `trusted_source_ids` means the system initially **discovers automatically but publishes new domains only through review**. Trusted auto-publish rules may be enabled incrementally after evidence-based testing. This is the intended safe starting behavior.
+Phase 1 validates configuration offline. Discovery and automatic publication are disabled. After automatic discovery is implemented, an empty `trusted_source_ids` list routes new discoveries through manual review. Trusted auto-publish rules may be enabled in a later phase after evidence-based testing.
 
 ## 10. Output contracts and consumption
 

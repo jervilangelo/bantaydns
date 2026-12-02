@@ -6,7 +6,7 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Establish a professional, recognizable Philippine-focused identity.
 
-- [ ] Verify name use and branding asset rights; finalize descriptor and tagline.
+- [ ] Verify name use and branding asset rights; confirm the approved descriptor.
 - [ ] Design primary logo, alternatives and a small-size favicon.
 - [ ] Export SVG master and PNG variants, light/dark and monochrome logos.
 - [ ] Establish color palette, typography, iconography and brand usage guidelines.
@@ -23,12 +23,16 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Establish reproducible repository and data contracts.
 
-- [ ] Initialize public repository and Python 3.12 project.
-- [ ] Define repository layout, dependency management, configuration and CLI framework.
-- [ ] Specify adult/gambling categories, exclusions and Philippine relevance rules.
-- [ ] Define canonical domain/evidence CSV schemas and JSON output schemas.
-- [ ] Adopt appropriate MIT code license and original-data license after review.
-- [ ] Configure basic README, contribution approach, tests and gitignore.
+- [x] Initialize public repository and Python 3.12 project.
+- [x] Define repository layout, dependency management, configuration and CLI framework.
+- [x] Specify adult/gambling categories, exclusions and Philippine relevance rules.
+- [x] Define canonical domain/evidence CSV schemas and JSON output schemas.
+- [ ] Review and adopt the proposed MIT code license and original-data license. License files are pending.
+- [x] Integrate the existing logo in the README and document setup, contribution and licensing status.
+- [x] Implement and test offline hostname normalization, public suffix guards, schema validation and evidence-preserving deduplication.
+- [x] Separate pending and verified records and require evidence, redistribution clearance and scope review for verified data.
+- [x] Establish hybrid discovery configuration with manual review defaults and automatic publication disabled.
+- [x] Add focused tests and gitignore.
 
 **Deliverables:** Repository foundation, classification policy, schemas, basic CLI.
 
@@ -170,4 +174,4 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 | 7 | v1.0.0 public release |
 | 8 | v1.x maintenance and expansion |
 
-Software versions are proposed milestones; datasets should use distinct, immutable versioned snapshots. All phase tasks above are planned rather than completed.
+Software versions are proposed milestones; datasets should use distinct, immutable versioned snapshots. Checked items indicate completed work.

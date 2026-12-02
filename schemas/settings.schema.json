@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BantayDNS Phase 1 settings",
+  "type": "object",
+  "required": [
+    "datasets",
+    "validation",
+    "allowlist",
+    "automation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "datasets": {
+      "type": "object",
+      "required": [
+        "pending",
+        "verified",
+        "evidence",
+        "pending_evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pending": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "verified": {
+          "type": "object",
+          "required": [
+            "adult",
+            "gambling"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "adult": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "gambling": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "pending_evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "default_match_scope",
+        "require_classification_evidence",
+        "require_ph_relevance_evidence",
+        "require_redistribution_clearance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "default_match_scope": {
+          "const": "exact-host"
+        },
+        "require_classification_evidence": {
+          "const": true
+        },
+        "require_ph_relevance_evidence": {
+          "const": true
+        },
+        "require_redistribution_clearance": {
+          "const": true
+        }
+      }
+    },
+    "allowlist": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "domain",
+          "match_scope",
+          "rationale",
+          "source",
+          "reviewed_at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "maxLength": 253,
+            "pattern": "^[a-z0-9-]+(?:\\.[a-z0-9-]+)+$"
+          },
+          "match_scope": {
+            "type": "string",
+            "enum": [
+              "exact-host",
+              "domain-subtree"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        }
+      }
+    },
+    "automation": {
+      "type": "object",
+      "required": [
+        "mode",
+        "default_new_source_action",
+        "default_community_submission_action",
+        "discovery_enabled",
+        "auto_publish"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "hybrid"
+        },
+        "default_new_source_action": {
+          "const": "manual_review"
+        },
+        "default_community_submission_action": {
+          "const": "manual_review"
+        },
+        "discovery_enabled": {
+          "const": false
+        },
+        "auto_publish": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "trusted_source_ids",
+            "require_all_validation_gates",
+            "require_review_for_scope_expansion",
+            "require_review_for_conflicts"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "const": false
+            },
+            "trusted_source_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+              }
+            },
+            "require_all_validation_gates": {
+              "const": true
+            },
+            "require_review_for_scope_expansion": {
+              "const": true
+            },
+            "require_review_for_conflicts": {
+              "const": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+datasets:
+  pending: data/pending/candidates.csv
+  pending_evidence: data/pending/evidence.csv
+  verified:
+    adult: data/verified/adult.csv
+    gambling: data/verified/gambling.csv
+  evidence: data/verified/evidence.csv
+validation:
+  default_match_scope: exact-host
+  require_classification_evidence: true
+  require_ph_relevance_evidence: true
+  require_redistribution_clearance: true
+# Entries require hostname, match scope, rationale, source and review date.
+allowlist: []
+automation:
+  mode: hybrid
+  default_new_source_action: manual_review
+  default_community_submission_action: manual_review
+  discovery_enabled: false
+  auto_publish:
+    enabled: false
+    trusted_source_ids: []
+    require_all_validation_gates: true
+    require_review_for_scope_expansion: true
+    require_review_for_conflicts: true
