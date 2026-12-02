@@ -11,6 +11,53 @@ const number = new Intl.NumberFormat("en-PH");
 const date = new Intl.DateTimeFormat("en-PH", {dateStyle:"medium",timeZone:"Asia/Manila"});
 let metadata, current;
 
+const nav = document.querySelector(".top nav");
+const menu = nav.querySelector(".menu-toggle");
+const links = byId("site-links");
+const narrow = matchMedia("(max-width: 755px)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+function setMenu(open) {
+  nav.toggleAttribute("data-open", open);
+  menu.setAttribute("aria-expanded", String(open));
+  menu.textContent = open ? "Close menu" : "Menu";
+}
+
+function syncMenu() {
+  nav.toggleAttribute("data-menu", narrow.matches);
+  menu.hidden = !narrow.matches;
+  setMenu(false);
+}
+
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+narrow.addEventListener("change", syncMenu);
+syncMenu();
+
+function updateLocation() {
+  const sections = ["#home", "#downloads", "#about"];
+  const selected = sections.includes(location.hash) ? location.hash : "#home";
+  for (const link of links.querySelectorAll('a[href^="#"]')) {
+    if (link.hash === selected) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+links.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !narrow.matches) return;
+  setMenu(false);
+  const destination = document.querySelector(link.hash);
+  destination.tabIndex = -1;
+  destination.focus({preventScroll: true});
+});
+nav.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !nav.hasAttribute("data-open")) return;
+  setMenu(false);
+  menu.focus();
+});
+window.addEventListener("hashchange", updateLocation);
+updateLocation();
+
 function selectOptions(select, values) {
   select.replaceChildren(...values.map(([key, label]) => new Option(label, key)));
   select.disabled = values.length === 0;
@@ -46,13 +93,21 @@ function renderFile() {
   }));
   byId("details").hidden = false;
 }
+
+function animateDetails() {
+  if (!reducedMotion.matches) {
+    byId("details").getAnimations().forEach(animation => animation.cancel());
+    byId("details").animate([{opacity: .6, transform: "translateY(3px)"}, {opacity: 1, transform: "none"}],
+      {duration: 190, easing: "ease-out"});
+  }
+}
 function renderDataset() {
   const available = metadata.datasets[byId("dataset").value].formats;
   selectOptions(byId("format"), Object.entries(formats).filter(([key]) => available[key]));
   renderFile();
 }
-byId("dataset").addEventListener("change", renderDataset);
-byId("format").addEventListener("change", renderFile);
+byId("dataset").addEventListener("change", () => { renderDataset(); animateDetails(); });
+byId("format").addEventListener("change", () => { renderFile(); animateDetails(); });
 byId("copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(current);
@@ -79,6 +134,7 @@ fetch("./dataset.json").then(response => {
   byId("release-state").textContent = metadata.version;
   byId("updated").textContent = "Last successful update " + date.format(new Date(metadata.updated_at));
   byId("stats").hidden = false;
+  byId("stats").closest(".status").setAttribute("data-loaded", "");
   selectOptions(byId("dataset"), Object.entries(names).filter(([key]) => metadata.datasets[key]));
   if (!byId("dataset").disabled) renderDataset();
 }).catch(() => {
@@ -87,4 +143,6 @@ fetch("./dataset.json").then(response => {
   byId("updated").textContent = "";
   byId("download").hidden = true;
   byId("copy").disabled = true;
+  byId("dataset").disabled = true;
+  byId("format").disabled = true;
 });
