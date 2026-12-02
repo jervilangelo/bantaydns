@@ -109,6 +109,16 @@ def test_licensed_gambling_remains_eligible_without_a_dns_observation(repository
     validate_repository(repository)
 
 
+def test_candidate_only_source_cannot_support_verified_record(repository):
+    add_verified(repository, verified_record())
+    path = repository / "config/sources.yml"
+    registry = yaml.safe_load(path.read_text(encoding="utf-8"))
+    registry["sources"]["test-source"]["candidate_only"] = True
+    path.write_text(yaml.safe_dump(registry), encoding="utf-8")
+    with pytest.raises(ValueError, match="candidate-only source"):
+        validate_repository(repository)
+
+
 @pytest.mark.parametrize(("changes", "error"), [
     ({"category": "adult"}, "subcategory"),
     ({"category": "other"}, "category"),

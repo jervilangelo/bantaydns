@@ -5,32 +5,34 @@ sources:
     publisher: "PAGCOR Electronic Gaming Licensing Department"
     url: "https://www.pagcor.ph/regulatory/pdf/App%20Kits/List-of-PAGCOR-Accredited-Gaming-System-Administrators-and-Registered-Brands-and-Domain-Names-URLs.pdf"
     kind: "official"
-    enabled: false
-    license: null
-    license_status: "pending"
-    permitted_usage: "Manual reference for dated licensed gambling and local operations. Bulk extraction and redistribution clearance pending."
+    enabled: true
+    candidate_only: true
+    license: "Public factual data only; Republic Act 8293 Section 175"
+    license_status: "cleared"
+    permitted_usage: "Manual review of exact hostname facts with attribution. Source documents, prose and compilations excluded."
     attribution: "PAGCOR Electronic Gaming Licensing Department"
     format: "PDF table"
-    extractor_version: null
-    retrieval_cadence: null
-    last_success: null
+    extractor_version: "1"
+    retrieval_cadence: "manual"
+    last_success: "2026-12-02"
     reviewed_at: "2026-12-02"
-    checksum: null
+    checksum: "e7afaa9456212f0ead91be4e98eed15d0c7cd0abfe1bc3936ab2602208f5c562"
   pagcor-casinos:
     publisher: "PAGCOR Electronic Gaming Licensing Department"
     url: "https://www.pagcor.ph/regulatory/pdf/App%20Kits/List-of-Registered-Brands-and-Domain-Names-URLs-of-Licensed-Casinos.pdf"
     kind: "official"
-    enabled: false
-    license: null
-    license_status: "pending"
-    permitted_usage: "Manual reference for exact registered casino hostnames. Bulk extraction and redistribution clearance pending."
+    enabled: true
+    candidate_only: true
+    license: "Public factual data only; Republic Act 8293 Section 175"
+    license_status: "cleared"
+    permitted_usage: "Manual review of exact hostname facts with attribution. Source documents, prose and compilations excluded."
     attribution: "PAGCOR Electronic Gaming Licensing Department"
     format: "PDF table"
-    extractor_version: null
-    retrieval_cadence: null
-    last_success: null
+    extractor_version: "1"
+    retrieval_cadence: "manual"
+    last_success: "2026-12-02"
     reviewed_at: "2026-12-02"
-    checksum: null
+    checksum: "97d1edfb032257b9bcb1ff6b0bc991adfcd536b6defb5470e9a581a26737b19c"
   pagcor-guarantee:
     publisher: "Philippine Amusement and Gaming Corporation"
     url: "https://www.pagcorguarantee.ph/"
@@ -50,17 +52,18 @@ sources:
     publisher: "Philippine Amusement and Gaming Corporation"
     url: "https://www.pagcor.ph/headlines/pagcor-warns-public-against-illegal-offshore-gaming-site.html"
     kind: "official"
-    enabled: false
-    license: "No explicit dataset reuse grant verified"
-    license_status: "pending"
-    permitted_usage: "Dated domain-specific candidate leads only. Resolve conflicts across editions before recording a claim."
+    enabled: true
+    candidate_only: true
+    license: "Public factual data only; Republic Act 8293 Section 175"
+    license_status: "cleared"
+    permitted_usage: "Manual review of exact hostname facts with attribution. Source documents, prose and compilations excluded."
     attribution: "Philippine Amusement and Gaming Corporation"
     format: "HTML"
-    extractor_version: null
-    retrieval_cadence: null
-    last_success: null
+    extractor_version: "1"
+    retrieval_cadence: "manual"
+    last_success: "2026-12-02"
     reviewed_at: "2026-12-02"
-    checksum: null
+    checksum: "3ab30004ca2178ca38f44708bfc2090bc8959758c77398e25d186ad0e574ecb6"
   ntc-isp-circular:
     publisher: "National Telecommunications Commission via Supreme Court E-Library"
     url: "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/76100"

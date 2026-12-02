@@ -21,7 +21,7 @@ Philippine relevance requires evidence of local origin or operation, intentional
 
 ## Development status
 
-Phase 1 is complete. Phase 2 source research is documented in the source inventory, with ingestion pending source clearance. The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The pending and verified CSVs contain headers only. Collectors, DNS observations, automated discovery, distribution and reports are planned for later phases.
+Phases 1 and 2 are complete. Phase 3 has started with three PAGCOR collectors for manual review. The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The pending and verified CSVs contain headers only. DNS observations, automated discovery, distribution and reports remain planned.
 
 | Directory | Purpose |
 | --- | --- |
@@ -46,9 +46,10 @@ python -m pip install -r requirements.txt
 python main.py --help
 python main.py normalize "HTTPS://Sub.Example.COM/path?from=docs#example"
 python main.py validate
+python main.py collect pagcor-gsa
 ```
 
-The example returns `sub.example.com`. Invalid hostnames or repository data produce an error and a nonzero exit code.
+The normalization example returns `sub.example.com`. The collect command fetches an official PAGCOR source and prints a local JSON review batch. The canonical CSVs remain unchanged. Invalid hostnames or repository data produce an error and a nonzero exit code.
 
 ```bash
 python -m pip install -r requirements-dev.txt

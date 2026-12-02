@@ -1,6 +1,7 @@
 """BantayDNS command-line entry point."""
 
 import argparse
+import json
 from pathlib import Path
 import sys
 
@@ -14,14 +15,20 @@ def main() -> int:
     normalize = commands.add_parser("normalize", help="extract and validate a hostname")
     normalize.add_argument("domain_or_url")
     commands.add_parser("validate", help="check local configuration, schemas and datasets")
+    collect = commands.add_parser("collect", help="emit a manual-review batch from an enabled source")
+    collect.add_argument("source_id")
     args = parser.parse_args()
 
     try:
         if args.command == "normalize":
             print(normalize_domain(args.domain_or_url))
-        else:
+        elif args.command == "validate":
             validate_repository(Path(__file__).resolve().parent)
             print("Configuration, schemas and datasets are valid.")
+        else:
+            from src.collect import collect_source
+
+            print(json.dumps(collect_source(Path(__file__).resolve().parent, args.source_id), indent=2))
     except (ValueError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1

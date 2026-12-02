@@ -172,6 +172,8 @@ def check_verified(record: dict, evidence: list[dict], sources: dict, allowlist:
         source = sources.get(row["source_id"])
         if not source or not source["enabled"] or source["license_status"] != "cleared":
             raise ValueError(f"{location}: evidence {row['evidence_id']} lacks a reviewed, cleared source")
+        if source.get("candidate_only"):
+            raise ValueError(f"{location}: evidence {row['evidence_id']} is from a candidate-only source")
         if row["license_status"] != "cleared":
             raise ValueError(f"{location}: evidence {row['evidence_id']} is not cleared for redistribution")
         if row["retrieved_at"] > record["last_verified"]:
@@ -214,7 +216,7 @@ def validate_repository(root: Path) -> None:
         source = sources.get(source_id)
         if not source or not source["enabled"] or source["license_status"] != "cleared":
             raise ValueError(f"config/settings.yml: trusted source {source_id} must be reviewed and cleared")
-        if source["kind"] in {"search", "community"}:
+        if source.get("candidate_only") or source["kind"] in {"search", "community"}:
             raise ValueError(f"config/settings.yml: {source_id} requires manual review")
     check_policy(load_config(root / "config/categories.yml"), schemas["domain"].schema)
     for rule in settings["allowlist"]:

@@ -163,6 +163,9 @@
                 "type": "null"
               }
             ]
+          },
+          "candidate_only": {
+            "type": "boolean"
           }
         },
         "allOf": [

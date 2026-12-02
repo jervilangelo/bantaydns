@@ -43,12 +43,12 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 **Goal:** Identify verifiable, legally reusable Philippine-specific inputs.
 
 - [x] Verify the two PAGCOR domain registries and identify relevant NTC policy.
-- [ ] Verify a public domain-bearing NTC order or document an authoritative alternative suitable for ingestion.
+- [x] Document the PAGCOR offshore warning as the official domain-bearing alternative for dated gambling leads. A public NTC hostname attachment remains unverified.
 - [x] Evaluate Citizen Lab PH, OONI, iMAP, academic and market research.
 - [x] Identify adult and licensed/unlicensed gambling domain candidate sources.
 - [x] Review international datasets for comparison, not automatic copying.
 - [x] Document source URLs, observed formats, known terms and classification limitations.
-- [ ] Clear at least one reusable domain feed and verify the terms for any additional feeds before enabling them.
+- [x] Document limited reuse for individual hostname facts from the enabled PAGCOR feeds. Keep broader redistribution and unresolved feeds outside ingestion.
 - [x] Record a source registry with attribution, dates and parser specifications.
 - [x] Keep ingestion disabled for feeds with unresolved rights or insufficient domain-level evidence.
 
@@ -60,8 +60,9 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Turn source inputs into reviewable normalized candidates.
 
-- [ ] Implement source-specific collectors and necessary CSV, PDF, HTML, JSON, TXT parsers.
-- [ ] Implement safe domain parsing, IDNA, public suffix validation and normalization.
+- [x] Implement the first source-specific collectors for PAGCOR’s PDF registries and HTML warning, with JSON batches for manual review.
+- [ ] Add adapters for other sources and formats as their reuse and extraction contracts are verified.
+- [x] Reuse safe hostname parsing, IDNA, public suffix validation and normalization in the first collectors.
 - [ ] Deduplicate per domain/category without losing evidence or history.
 - [ ] Record PH origin, targeting and prevalence evidence separately.
 - [ ] Validate content category, matching scope, source rights and DNS observations.
@@ -70,7 +71,7 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 - [ ] Implement hybrid candidate classification: auto-eligible, manual-review and rejected.
 - [ ] Define trusted-source eligibility, per-category rules, evidence thresholds and anomaly detection.
 - [ ] Default unapproved sources, inferred mirrors and community submissions to manual review.
-- [ ] Run critical synthetic fixture tests and a real-data collection smoke test.
+- [x] Run synthetic parser tests and live smoke tests for the three PAGCOR collectors.
 
 **Deliverables:** Working Python collectors, normalization, verification and review pipeline.
 

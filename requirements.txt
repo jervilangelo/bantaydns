@@ -1,5 +1,6 @@
 idna==3.20
 jsonschema==4.26.0
+pdfplumber==0.11.11
 PyYAML==6.0.4
 referencing==0.37.0
 tldextract==5.4.0
