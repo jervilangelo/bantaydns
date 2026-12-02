@@ -68,4 +68,4 @@ Use GitHub Issues to propose source research, flag a correction, or discuss a cl
 
 ## Licensing
 
-MIT for original software and CC0 1.0 for original dataset contributions are proposed, pending review and publication of license files. Third-party source material remains subject to its own terms.
+Original software is available under the [MIT License](LICENSE). Original dataset contributions are dedicated under [CC0 1.0 Universal](LICENSE-DATA) to the extent contributors hold the necessary rights. Third-party material remains subject to its own terms. Branding assets are outside these grants.

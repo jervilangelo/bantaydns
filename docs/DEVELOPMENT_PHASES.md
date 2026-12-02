@@ -27,7 +27,7 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 - [x] Define repository layout, dependency management, configuration and CLI framework.
 - [x] Specify adult/gambling categories, exclusions and Philippine relevance rules.
 - [x] Define canonical domain/evidence CSV schemas and JSON output schemas.
-- [ ] Review and adopt the proposed MIT code license and original-data license. License files are pending.
+- [x] Adopt MIT for original software and CC0 1.0 for original dataset contributions.
 - [x] Integrate the existing logo in the README and document setup, contribution and licensing status.
 - [x] Implement and test offline hostname normalization, public suffix guards, schema validation and evidence-preserving deduplication.
 - [x] Separate pending and verified records and require evidence, redistribution clearance and scope review for verified data.
