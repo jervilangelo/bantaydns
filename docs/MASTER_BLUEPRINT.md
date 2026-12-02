@@ -186,6 +186,68 @@ Reject IP literals, `localhost`, public suffixes, private network names, invalid
 
 Proposed CLI: `python main.py collect`, `normalize`, `validate`, `build`, `stats`, `compare`. Fatal validation should return nonzero. Source-specific errors should be recorded and not silently interpreted as empty results.
 
+
+## 9A. Hybrid automated discovery and publishing policy
+
+**Decision: Hybrid automation.** Scheduled collection is automatic, but approval is risk-based rather than universal. Automated publication is permitted **only** for explicitly allowlisted source adapters and classification mappings that have already passed a supervised trial and maintainer approval. All other discoveries remain pending. A trusted source means a verified source-plus-extraction rule, not unconditional trust in everything that appears on its site.
+
+### Candidate life cycle
+
+`discovered → normalized → deduplicated → validated → {auto-eligible | manual-review | rejected} → verified → staged build → published`
+
+A collector must log its source version, retrieval timestamp, extraction location, content/category claim and Philippine relevance evidence. Previously known verified records are not re-added and sources cannot silently overwrite contradictory information. Rejected or uncertain records never appear in public filtering outputs.
+
+### Automatic approval eligibility
+
+A candidate is auto-eligible **only if all of the following are true**:
+
+1. The specific source ID, collector version and **category-specific mapping** are explicitly approved for auto-publish, and a human-reviewed calibration/sample of its output has demonstrated reliable extraction.
+2. The retrieved official or reputable source explicitly identifies the exact hostname as a qualifying adult or online gambling operator; a marketing link, search result or DNS response alone is insufficient.
+3. Category and Philippine relevance are independently supported, with recorded evidence URLs/locators and timestamps; regulatory licensing is retained as metadata, never an exclusion.
+4. Record and source licenses are cleared for redistribution.
+5. Domain normalization, IDNA, public suffix, hostname syntax, DNS observation and matching-scope checks succeed; DNS availability **alone** does not imply content legitimacy.
+6. No allowlist, shared hosting/CDN, critical infrastructure, suspicious parent-domain expansion, category conflict, ownership change or false-positive flag is present.
+7. No unexpected parser/schema changes, unusual volume spikes, dramatic source shrinkage or destructive change occurs; anomaly thresholds are configurable and conservative.
+8. The generated build passes all required validation and format-specific safety tests.
+
+**No default auto-approval for community submissions, search-engine results, certificates, inferred mirrors, unknown sources or adult-domain classification based only on automated keywords.** These enter manual review.
+
+### Reviewer queue and escalation
+
+Save pending candidates with `review_reason`, source and evidence IDs, discovery time, validation results and requested action. Maintainers approve/reject through reviewed pull requests (or an equivalent auditable GitHub workflow). Corrected false positives can be immediately added to allowlists; removed domains require documented reason. Never let an automated collector bypass a blocked/removed record without explicit re-review.
+
+### Safe automatic publication
+
+1. Schedule `collect.yml` **daily** at `0 0 * * *` UTC (08:00 Asia/Manila); allow `workflow_dispatch`. GitHub scheduling is best effort.
+2. Collector runs with read-only permissions, generates candidate and validation artifacts.
+3. Auto-eligible additions are proposed in a separate machine-generated change; only an explicitly configured, protected approval/publish path can merge/publish them. Enforce GitHub branch protections and a narrowly scoped bot token/GitHub App if required. Never run arbitrary untrusted source or PR code with write permissions.
+4. Non-eligible candidates remain in a review artifact/queue. A failure or empty feed **never** deletes existing verified records.
+5. Publish deterministic distribution outputs, checksums and a machine-readable changelog only after successful policy and build checks.
+6. Preserve a last-known-good release and rollback path. A source being unreachable or domain resolving intermittently does not trigger immediate removal.
+7. Revalidate domains and sources periodically; material content/ownership shifts return entries to review rather than blindly inheriting old classifications.
+
+### Proposed policy configuration
+
+```yaml
+automation:
+  mode: hybrid
+  discovery_cron_utc: "0 0 * * *"
+  default_new_source_action: manual_review
+  default_community_submission_action: manual_review
+  reject_on_source_schema_change: true
+  block_mass_deletion: true
+  require_source_license_clearance: true
+  protect_allowlist: true
+  auto_publish:
+    enabled: true
+    trusted_source_ids: [] # explicitly approved per source after supervised trial
+    require_all_validation_gates: true
+    require_review_for_scope_expansion: true
+    require_review_for_conflicts: true
+```
+
+Empty `trusted_source_ids` means the system initially **discovers automatically but publishes new domains only through review**. Trusted auto-publish rules may be enabled incrementally after evidence-based testing. This is the intended safe starting behavior.
+
 ## 10. Output contracts and consumption
 
 MVP categories: `adult`, `gambling`, `combined`. MVP formats: TXT, CSV, JSON, Hosts and Adblock. Advanced formats after tests: JSONL, RPZ, dnsmasq, Unbound.
