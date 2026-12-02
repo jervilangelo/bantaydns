@@ -1,2 +1,243 @@
-# Phase 2 researches source terms and adds reviewed registry entries.
-sources: {}
+# Reviewed leads and references. See SOURCES.md for scope, rights, and extraction contracts.
+# Collector metadata stays null until a collector exists and retrieves a snapshot.
+sources:
+  pagcor-gsa:
+    publisher: "PAGCOR Electronic Gaming Licensing Department"
+    url: "https://www.pagcor.ph/regulatory/pdf/App%20Kits/List-of-PAGCOR-Accredited-Gaming-System-Administrators-and-Registered-Brands-and-Domain-Names-URLs.pdf"
+    kind: "official"
+    enabled: false
+    license: null
+    license_status: "pending"
+    permitted_usage: "Manual reference for dated licensed gambling and local operations. Bulk extraction and redistribution clearance pending."
+    attribution: "PAGCOR Electronic Gaming Licensing Department"
+    format: "PDF table"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  pagcor-casinos:
+    publisher: "PAGCOR Electronic Gaming Licensing Department"
+    url: "https://www.pagcor.ph/regulatory/pdf/App%20Kits/List-of-Registered-Brands-and-Domain-Names-URLs-of-Licensed-Casinos.pdf"
+    kind: "official"
+    enabled: false
+    license: null
+    license_status: "pending"
+    permitted_usage: "Manual reference for exact registered casino hostnames. Bulk extraction and redistribution clearance pending."
+    attribution: "PAGCOR Electronic Gaming Licensing Department"
+    format: "PDF table"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  pagcor-guarantee:
+    publisher: "Philippine Amusement and Gaming Corporation"
+    url: "https://www.pagcorguarantee.ph/"
+    kind: "official"
+    enabled: false
+    license: "No explicit dataset reuse grant verified"
+    license_status: "pending"
+    permitted_usage: "Manual corroboration of current authorized exact hostnames. Automated collection and redistribution clearance pending."
+    attribution: "Philippine Amusement and Gaming Corporation"
+    format: "HTML"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  pagcor-offshore-warning:
+    publisher: "Philippine Amusement and Gaming Corporation"
+    url: "https://www.pagcor.ph/headlines/pagcor-warns-public-against-illegal-offshore-gaming-site.html"
+    kind: "official"
+    enabled: false
+    license: "No explicit dataset reuse grant verified"
+    license_status: "pending"
+    permitted_usage: "Dated domain-specific candidate leads only. Resolve conflicts across editions before recording a claim."
+    attribution: "Philippine Amusement and Gaming Corporation"
+    format: "HTML"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  ntc-isp-circular:
+    publisher: "National Telecommunications Commission via Supreme Court E-Library"
+    url: "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/76100"
+    kind: "official"
+    enabled: false
+    license: null
+    license_status: "pending"
+    permitted_usage: "Historical policy context only. Circular concerns child exploitation and provides no eligible adult or gambling domain feed."
+    attribution: "National Telecommunications Commission via Supreme Court E-Library"
+    format: "HTML"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  citizenlab-ph:
+    publisher: "Citizen Lab and test-lists contributors"
+    url: "https://raw.githubusercontent.com/citizenlab/test-lists/master/lists/ph.csv"
+    kind: "research"
+    enabled: false
+    license: "CC-BY-NC-SA-4.0"
+    license_status: "restricted"
+    permitted_usage: "Review category leads and country test-list coverage. Exclude list-derived material from CC0 outputs."
+    attribution: "Citizen Lab and test-lists contributors"
+    format: "CSV"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  ooni-ph:
+    publisher: "Open Observatory of Network Interference"
+    url: "https://api.ooni.io/api/v1/measurements?probe_cc=PH&test_name=web_connectivity&limit=1"
+    kind: "research"
+    enabled: false
+    license: "CC-BY-NC-SA-4.0"
+    license_status: "restricted"
+    permitted_usage: "Use limited public measurements for blocking context. Exclude raw probe records and list-derived material from CC0 outputs."
+    attribution: "Open Observatory of Network Interference"
+    format: "JSON"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  imap-ph-2024:
+    publisher: "Sinar Project, Khairil Zhafri and Siti Nurliza Samsudin"
+    url: "https://imap.sinarproject.org/reports/2024/imap-philippines-2024-internet-censorship-report/imap-philippines-2024-internet-censorship-report-1.pdf"
+    kind: "research"
+    enabled: false
+    license: "CC-BY-SA-4.0"
+    license_status: "restricted"
+    permitted_usage: "Cite report observations and dated candidate leads. Exclude report-derived material requiring ShareAlike from CC0 outputs."
+    attribution: "Sinar Project, Khairil Zhafri and Siti Nurliza Samsudin"
+    format: "PDF"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  imap-data:
+    publisher: "Sinar Project"
+    url: "https://github.com/Sinar/imap-data"
+    kind: "research"
+    enabled: false
+    license: null
+    license_status: "pending"
+    permitted_usage: "Methodology reference. Confirm archive-specific terms and underlying OONI rights before reuse."
+    attribution: "Sinar Project"
+    format: "GitHub dataset archive"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  iiari-gambling-study:
+    publisher: "Tuga, Carlos and Rungduin / IIARI"
+    url: "https://iiari.org/journal/article/irssr/a-phenomenological-study-of-online-gambling-behaviors-among-filipino-working-professionals/"
+    kind: "research"
+    enabled: false
+    license: "CC-BY-4.0"
+    license_status: "cleared"
+    permitted_usage: "Cite with attribution for aggregate qualitative context. Unsuitable as a domain feed or hostname prevalence evidence."
+    attribution: "Tuga, Carlos and Rungduin / IIARI"
+    format: "HTML and PDF"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  pagcor-market:
+    publisher: "Philippine Amusement and Gaming Corporation"
+    url: "https://www.pagcor.ph/headlines/ph-gross-gaming-revenues-up-6.39percent-to-php396.14b-in-2025.html"
+    kind: "official"
+    enabled: false
+    license: null
+    license_status: "pending"
+    permitted_usage: "Cite industry-level revenue for context. No hostname-level usage evidence."
+    attribution: "Philippine Amusement and Gaming Corporation"
+    format: "HTML"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  stevenblack-hosts:
+    publisher: "Steven Black and upstream list maintainers"
+    url: "https://github.com/StevenBlack/hosts"
+    kind: "reference"
+    enabled: false
+    license: "MIT repository; aggregate includes separately licensed inputs"
+    license_status: "pending"
+    permitted_usage: "Comparison reference only. Check component notices and exclude the unrelated base list."
+    attribution: "Steven Black and upstream list maintainers"
+    format: "Hosts text and GitHub metadata"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  hagezi:
+    publisher: "HaGeZi and contributors"
+    url: "https://github.com/hagezi/dns-blocklists"
+    kind: "reference"
+    enabled: false
+    license: "GPL-3.0"
+    license_status: "restricted"
+    permitted_usage: "Global adult and gambling overlap reference. Keep upstream scope and verify applicable upstream terms."
+    attribution: "HaGeZi and contributors"
+    format: "Domain text and filter rules"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  blocklist-project:
+    publisher: "The Block List Project contributors"
+    url: "https://github.com/blocklistproject/Lists"
+    kind: "reference"
+    enabled: false
+    license: "Unlicense repository; upstream item provenance requires review"
+    license_status: "pending"
+    permitted_usage: "Global adult and gambling overlap reference. Verify the exact artifacts and upstream provenance before reuse."
+    attribution: "The Block List Project contributors"
+    format: "Hosts and no-IP text"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  oisd:
+    publisher: "OISD and upstream list maintainers"
+    url: "https://oisd.nl/downloads"
+    kind: "reference"
+    enabled: false
+    license: "GPL-3.0 per publisher FAQ"
+    license_status: "restricted"
+    permitted_usage: "Global adult overlap reference. NSFW coverage includes additional content outside the BantayDNS policy."
+    attribution: "OISD and upstream list maintainers"
+    format: "Domain lists and filter rules"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  ut1:
+    publisher: "Université Toulouse Capitole / Fabrice Prigent"
+    url: "https://dsi.ut-capitole.fr/blacklists/index.php"
+    kind: "reference"
+    enabled: false
+    license: null
+    license_status: "pending"
+    permitted_usage: "Adult and gambling overlap reference. Verify the publisher license and archive structure when accessible."
+    attribution: "Université Toulouse Capitole / Fabrice Prigent"
+    format: "Compressed domain and URL lists"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null

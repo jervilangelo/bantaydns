@@ -42,15 +42,17 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Identify verifiable, legally reusable Philippine-specific inputs.
 
-- [ ] Locate actual current PAGCOR domain registry and appropriate NTC documents.
-- [ ] Evaluate Citizen Lab PH, OONI, iMAP, academic and market research.
-- [ ] Identify adult and licensed/unlicensed gambling domain candidate sources.
-- [ ] Review international datasets for comparison, not automatic copying.
-- [ ] Verify exact source URLs, formats, rights and classification reliability.
-- [ ] Record a source registry with attribution, dates and parser specifications.
-- [ ] Disable sources whose terms or reliability remain unclear.
+- [x] Verify the two PAGCOR domain registries and identify relevant NTC policy.
+- [ ] Verify a public domain-bearing NTC order or document an authoritative alternative suitable for ingestion.
+- [x] Evaluate Citizen Lab PH, OONI, iMAP, academic and market research.
+- [x] Identify adult and licensed/unlicensed gambling domain candidate sources.
+- [x] Review international datasets for comparison, not automatic copying.
+- [x] Document source URLs, observed formats, known terms and classification limitations.
+- [ ] Clear at least one reusable domain feed and verify the terms for any additional feeds before enabling them.
+- [x] Record a source registry with attribution, dates and parser specifications.
+- [x] Keep ingestion disabled for feeds with unresolved rights or insufficient domain-level evidence.
 
-**Deliverables:** Source registry, `SOURCES.md`, evidence and licensing policy.
+**Deliverables:** Source registry, [source inventory, evidence and licensing policy](../SOURCES.md).
 
 **Complete when:** Each enabled source has a reliable extraction approach and documented redistribution rights.
 

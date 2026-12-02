@@ -21,7 +21,7 @@ Philippine relevance requires evidence of local origin or operation, intentional
 
 ## Development status
 
-The Phase 1 technical foundation is available for local use. The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The pending and verified CSVs contain headers only. Source research comes next, with collectors, DNS observations, automated discovery, distribution and reports planned for later phases.
+Phase 1 is complete. Phase 2 source research is documented in the source inventory, with ingestion pending source clearance. The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The pending and verified CSVs contain headers only. Collectors, DNS observations, automated discovery, distribution and reports are planned for later phases.
 
 | Directory | Purpose |
 | --- | --- |
@@ -59,6 +59,7 @@ python -m pytest
 
 Branding (Phase 0), project initialization (Phase 1), source research (Phase 2), data engineering (Phase 3), initial verified datasets (Phase 4), developer distribution (Phase 5), automation (Phase 6), public release (Phase 7), and community expansion (Phase 8).
 
+- [Source inventory and evidence policy](SOURCES.md)
 - [Master technical blueprint](docs/MASTER_BLUEPRINT.md)
 - [Development phases and completion criteria](docs/DEVELOPMENT_PHASES.md)
 
