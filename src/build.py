@@ -32,6 +32,19 @@ def csv_bytes(rows: list[dict], fields: list[str]) -> bytes:
     return stream.getvalue().encode("utf-8")
 
 
+def dns_lists(rows: list[dict]) -> tuple[bytes, bytes]:
+    scopes = {}
+    for row in rows:
+        name = row["domain"]
+        scopes[name] = scopes.get(name, False) or row["match_scope"] == "domain-subtree"
+    hosts = "".join(f"0.0.0.0 {name}\n" for name in sorted(scopes))
+    rules = "".join(
+        f"||{name}^\n" if scopes[name] else f"/^{name.replace('.', r'\.')}$/\n"
+        for name in sorted(scopes)
+    )
+    return hosts.encode("ascii"), rules.encode("ascii")
+
+
 def build_files(root: Path, version: str) -> dict[str, bytes]:
     match = VERSION.fullmatch(version)
     if not match:
@@ -55,7 +68,12 @@ def build_files(root: Path, version: str) -> dict[str, bytes]:
         files[f"domains/{category}.txt"] = ("\n".join(hostnames) + "\n").encode("ascii")
         files[f"json/{category}.json"] = json_bytes(hostnames)
         files[f"csv/{category}.csv"] = csv_bytes(rows, fields)
+        files[f"hosts/{category}.txt"], files[f"adblock/{category}.txt"] = dns_lists(rows)
     files["json/metadata.json"] = json_bytes({"domains": domains, "evidence": evidence})
+    files["jsonl/metadata.jsonl"] = "".join(
+        json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n"
+        for row in domains
+    ).encode("utf-8")
     files["json/statistics.json"] = json_bytes({"domains": counts, "evidence_records": len(evidence)})
     for name in ("domain", "evidence", "manifest", "metadata"):
         artifact = f"schemas/{name}.schema.json"

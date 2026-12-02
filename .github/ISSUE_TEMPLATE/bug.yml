@@ -1,0 +1,11 @@
+name: Bug report
+description: Report a problem with tooling or distribution.
+title: "Bug report"
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Include the command or consumer, dataset version, and expected and actual results. Remove credentials and private network details.
+    validations:
+      required: true

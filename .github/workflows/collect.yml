@@ -1,0 +1,42 @@
+name: Source and DNS maintenance
+on:
+  schedule:
+    - cron: "0 0 * * *"
+    - cron: "20 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collection:
+    if: github.event_name != 'schedule' || github.event.schedule == '0 0 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Review sources and summarize without uploading candidate data
+        shell: bash
+        run: |
+          python -m src.maintenance collect | tee -a "$GITHUB_STEP_SUMMARY"
+  dns-and-staleness:
+    if: github.event_name != 'schedule' || github.event.schedule == '20 0 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Report aggregate DNS and stale records
+        shell: bash
+        run: python -m src.maintenance audit | tee -a "$GITHUB_STEP_SUMMARY"

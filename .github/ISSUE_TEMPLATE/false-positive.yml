@@ -1,0 +1,17 @@
+name: False positive or correction
+description: Report a verified entry that needs correction.
+title: "Dataset correction"
+body:
+  - type: input
+    id: hostname
+    attributes:
+      label: Exact hostname
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: What should change?
+      description: Include the dataset version, affected scope and public evidence. Omit private network and user details.
+    validations:
+      required: true

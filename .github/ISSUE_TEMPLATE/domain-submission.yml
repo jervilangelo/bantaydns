@@ -1,0 +1,24 @@
+name: Domain submission
+description: Suggest an adult or gambling hostname for review.
+title: "Domain submission"
+body:
+  - type: input
+    id: hostname
+    attributes:
+      label: Exact hostname
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Adult, Gambling]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence
+      description: Add sources for both classification and Philippine relevance. Keep explicit media, personal data and browsing histories out of the issue.
+    validations:
+      required: true

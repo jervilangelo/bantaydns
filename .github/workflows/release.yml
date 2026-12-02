@@ -1,0 +1,72 @@
+name: Publish verified dataset
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: New dataset version in dataset-YYYY.MM.DD.N form
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dataset-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - name: Build validated assets
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python -m src.release "$VERSION"
+          cd "dist/release/$VERSION"
+          sha256sum --check archive.sha256
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: verified-dataset
+          path: dist/release/${{ inputs.version }}/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: verified-dataset
+          path: assets
+      - name: Publish the reviewed commit as an immutable dataset release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          python -c 'import json,sys; assert json.load(open("assets/manifest.json"))["dataset_version"] == sys.argv[1]' "$VERSION"
+          previous="$(gh release list --repo "$REPO" --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // empty')"
+          python -c 'import json; m=json.load(open("assets/manifest.json")); c=m["counts"]; print("Verified hostnames by category\n\n- Adult:", c["adult"],"\n- Gambling:",c["gambling"],"\n- Unique combined:",c["combined"]); print("\nCoverage is limited to the reviewed records. Use the archive checksum and the attribution and scope metadata inside the archive.")' > notes.md
+          if [[ -n "$previous" ]]; then
+            mkdir previous
+            gh release download "$previous" --repo "$REPO" --pattern combined.txt --dir previous
+            python -c 'from pathlib import Path; old=set(Path("previous/combined.txt").read_text().splitlines()); new=set(Path("assets/combined.txt").read_text().splitlines()); print(f"\nChanges since the preceding release\n\n- Added hostnames: {len(new-old)}\n- Removed hostnames: {len(old-new)}")' >> notes.md
+          fi
+          gh release create "$VERSION" assets/* --repo "$REPO" --target "$GITHUB_SHA" --title "BantayDNS $VERSION" --notes-file notes.md --draft
+          gh release edit "$VERSION" --repo "$REPO" --draft=false

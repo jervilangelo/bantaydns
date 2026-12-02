@@ -1,0 +1,17 @@
+name: Source suggestion
+description: Propose a public source with reviewable evidence.
+title: "Source suggestion"
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Public source URL
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: What does the source establish?
+      description: Include the publisher, scope, format and applicable reuse terms.
+    validations:
+      required: true
