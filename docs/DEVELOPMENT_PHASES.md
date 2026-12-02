@@ -1,0 +1,167 @@
+# BantayDNS — Development Phases
+
+No day or time estimates. Each phase has implementation tasks, tangible deliverables and objective completion gates. See [Master Blueprint](MASTER_BLUEPRINT.md).
+
+## Phase 0 — Branding, logos and marketing
+
+**Goal:** Establish a professional, recognizable Philippine-focused identity.
+
+- [ ] Verify name use and branding asset rights; finalize descriptor and tagline.
+- [ ] Design primary logo, alternatives and a small-size favicon.
+- [ ] Export SVG master and PNG variants, light/dark and monochrome logos.
+- [ ] Establish color palette, typography, iconography and brand usage guidelines.
+- [ ] Produce GitHub README banner and social preview materials.
+- [ ] Define target audiences and marketing/outreach strategy.
+- [ ] Prepare project introduction, launch messaging and developer outreach plan.
+- [ ] Keep all coverage claims evidence-based.
+
+**Deliverables:** Branding kit, logos, logo usage guidelines, marketing plan, launch assets, `assets/branding/`.
+
+**Complete when:** The project identity is consistent, reusable and approved.
+
+## Phase 1 — Project initialization
+
+**Goal:** Establish reproducible repository and data contracts.
+
+- [ ] Initialize public repository and Python 3.12 project.
+- [ ] Define repository layout, dependency management, configuration and CLI framework.
+- [ ] Specify adult/gambling categories, exclusions and Philippine relevance rules.
+- [ ] Define canonical domain/evidence CSV schemas and JSON output schemas.
+- [ ] Adopt appropriate MIT code license and original-data license after review.
+- [ ] Configure basic README, contribution approach, tests and gitignore.
+
+**Deliverables:** Repository foundation, classification policy, schemas, basic CLI.
+
+**Complete when:** A developer can set up the project and read its data contracts.
+
+## Phase 2 — Data source research
+
+**Goal:** Identify verifiable, legally reusable Philippine-specific inputs.
+
+- [ ] Locate actual current PAGCOR domain registry and appropriate NTC documents.
+- [ ] Evaluate Citizen Lab PH, OONI, iMAP, academic and market research.
+- [ ] Identify adult and licensed/unlicensed gambling domain candidate sources.
+- [ ] Review international datasets for comparison, not automatic copying.
+- [ ] Verify exact source URLs, formats, rights and classification reliability.
+- [ ] Record a source registry with attribution, dates and parser specifications.
+- [ ] Disable sources whose terms or reliability remain unclear.
+
+**Deliverables:** Source registry, `SOURCES.md`, evidence and licensing policy.
+
+**Complete when:** Each enabled source has a reliable extraction approach and documented redistribution rights.
+
+## Phase 3 — Data engineering pipeline
+
+**Goal:** Turn source inputs into reviewable normalized candidates.
+
+- [ ] Implement source-specific collectors and necessary CSV, PDF, HTML, JSON, TXT parsers.
+- [ ] Implement safe domain parsing, IDNA, public suffix validation and normalization.
+- [ ] Deduplicate per domain/category without losing evidence or history.
+- [ ] Record PH origin, targeting and prevalence evidence separately.
+- [ ] Validate content category, matching scope, source rights and DNS observations.
+- [ ] Add allowlist protection and quarantine uncertain or shared-infrastructure candidates.
+- [ ] Implement bounded retries, source failures, and deterministic processing.
+- [ ] Run critical synthetic fixture tests and a real-data collection smoke test.
+
+**Deliverables:** Working Python collectors, normalization, verification and review pipeline.
+
+**Complete when:** Source data yields reviewable candidates without altering verified records on a failed collection.
+
+## Phase 4 — Initial dataset creation
+
+**Goal:** Curate high-quality adult and gambling domains with verified PH relevance.
+
+- [ ] Collect documented PAGCOR-licensed and unlicensed online gambling candidates.
+- [ ] Identify casinos, sports betting, e-sabong, online bingo/poker/slots, affiliates and mirrors.
+- [ ] Identify Philippine-targeted/origin/prevalent adult-content candidates.
+- [ ] Establish actual evidence for category and local relevance independently.
+- [ ] Retain regulatory status only as metadata; license is not a gambling exemption.
+- [ ] Check false positives, overbroad domains, licensing and allowlist conflicts.
+- [ ] Promote qualifying records to reviewed adult/gambling datasets; quarantine others.
+- [ ] Publish only measured statistics.
+
+**Deliverables:** `data/verified/adult.csv`, `gambling.csv`, `evidence.csv`, pending review dataset.
+
+**Complete when:** Both categories have genuine verified, redistribution-cleared records; otherwise label pre-release coverage limitations.
+
+## Phase 5 — Developer distribution
+
+**Goal:** Publish simple, predictable, safe data formats.
+
+- [ ] Generate category and combined TXT, CSV and JSON outputs.
+- [ ] Generate explicit hosts mappings and scope-safe Adblock rules.
+- [ ] Publish structured metadata and JSON Schema.
+- [ ] Generate deterministic manifest, SHA-256 checksums and data statistics.
+- [ ] Document exact-host vs subtree matching and platform limitations.
+- [ ] Provide concise JavaScript and Python consumption examples.
+- [ ] Define immutable versioning, cached consumption and rollback guidance.
+
+**Deliverables:** `dist/` MVP formats, manifest, integrity file and schema.
+
+**Complete when:** Outputs validate and can be consumed without accounts or API keys.
+
+## Phase 6 — DevOps and automation
+
+**Goal:** Operate via GitHub using safe, review-gated automation.
+
+- [ ] Schedule read-only candidate collection via GitHub Actions.
+- [ ] Run schema, policy and output validations on pull requests.
+- [ ] Require maintainer approval for candidate promotions.
+- [ ] Restrict release workflow privileges and pin third-party actions.
+- [ ] Automate deterministic build, checksums, versioned publication and statistics.
+- [ ] Produce added/removed domain change reports and source failure summaries.
+- [ ] Schedule DNS, source reliability and stale-domain reviews.
+- [ ] Test failure preservation and end-to-end release pipeline.
+
+**Deliverables:** `collect.yml`, `validate.yml`, `release.yml`, reports and automated maintenance.
+
+**Complete when:** An approved dataset change can reliably publish with no paid infrastructure.
+
+## Phase 7 — Public release
+
+**Goal:** Ship a verified, developer-ready BantayDNS release.
+
+- [ ] Validate evidence, rights, category content, matching scopes and formats.
+- [ ] Verify public GitHub Raw downloads and immutable release assets.
+- [ ] Publish accurate README statistics, license files and source attributions.
+- [ ] Add domain submission, false-positive, source suggestion and bug issue forms.
+- [ ] Complete concise CONTRIBUTING and consumer instructions.
+- [ ] Release first stable version only if both datasets meet quality criteria.
+- [ ] Publish branding and developer-facing launch materials.
+
+**Deliverables:** First stable release, public downloadable datasets, community intake system.
+
+**Complete when:** External developers can consume verified files, reproduce checksums and report corrections.
+
+## Phase 8 — Community and expansion
+
+**Goal:** Maintain data quality and improve downstream interoperability.
+
+- [ ] Triage contributions, verify new records and resolve false positives.
+- [ ] Re-evaluate domains whose ownership, purpose or DNS state changes.
+- [ ] Expand reputable Philippine research sources and documented coverage.
+- [ ] Compare overlap with selected international blocklists, stating coverage limits.
+- [ ] Add tested JSONL, RPZ, dnsmasq and Unbound distributions.
+- [ ] Explore upstream contributions and interoperability improvements.
+- [ ] Consider clearly defined new categories and optional GitHub Pages site.
+- [ ] Keep licensing transparency, privacy and zero-cost infrastructure goals.
+
+**Deliverables:** Ongoing audited updates, new formats and coverage reports.
+
+**Complete when:** Continuous maintenance is established; no fixed end state.
+
+## Suggested milestones
+
+| Phase | Milestone |
+|---|---|
+| 0 | Branding kit |
+| 1 | v0.1.0 foundation |
+| 2 | v0.2.0 source inventory |
+| 3 | v0.3.0 collection pipeline |
+| 4 | v0.4.0 verified dataset |
+| 5 | v0.5.0 distribution |
+| 6 | v0.6.0 automated publishing |
+| 7 | v1.0.0 public release |
+| 8 | v1.x maintenance and expansion |
+
+Software versions are proposed milestones; datasets should use distinct, immutable versioned snapshots. All phase tasks above are planned rather than completed.
