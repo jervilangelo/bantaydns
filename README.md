@@ -24,7 +24,7 @@ Philippine relevance requires evidence of local origin or operation, intentional
 
 ## Development status
 
-The public dataset contains **1 adult hostname and 2 gambling hostnames**, supported by eight evidence records. This is initial coverage. [Download a versioned dataset](https://github.com/jervilangelo/bantaydns/releases) The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The repository contains the reviewed CSVs and evidence. Scheduled collection produces aggregate summaries, and maintainers review candidates before releasing dataset changes.
+The public dataset contains **1 adult hostname and 5 gambling hostnames**, supported by 17 evidence records. This is initial coverage. [Download a versioned dataset](https://github.com/jervilangelo/bantaydns/releases) The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The repository contains the reviewed CSVs and evidence. Scheduled collection produces aggregate summaries, and maintainers review candidates before releasing dataset changes.
 
 | Directory | Purpose |
 | --- | --- |

@@ -63,6 +63,10 @@ The initial review reconciled the gaming registries, the offshore warning, and t
 
 Review batches stay local under `reports/phase4/`. The verified set is an initial sample with no coverage claim beyond the published records.
 
+## Follow-up approval
+
+The December 2 follow-up approved three more exact gambling hostnames, covering Casino Plus, GameZone and GGPoker. Casino Plus operator terms and DigiPlus product disclosures support category and Philippine origin. GGPoker's Philippine support information supports targeting. The PAGCOR directory or dated register independently supports exact-host authorization. The manual register citations are approved only as individual facts. Bulk collector batches remain candidate material.
+
 ## Published overlap check
 
 Compared all three verified BantayDNS hostnames on December 2, 2026 using exact-host matching against the Block List Project no-IP pornography and gambling files. The source revision was `ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6`. The check normalized input hostnames and skipped malformed or nonpublic entries.
