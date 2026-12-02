@@ -77,3 +77,9 @@ Compared all three verified BantayDNS hostnames on December 2, 2026 using exact-
 | `gambling-nl.txt` | 278,854 | 1 of 3 |
 
 Run `python -m src.maintenance compare /path/to/list.txt` on a locally saved no-IP list. Exact overlap does not measure subtree coverage, precision, or uniqueness against other sources. The upstream records were used locally. [Pinned source tree](https://github.com/blocklistproject/Lists/tree/ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6/alt-version)
+
+## External-list review on December 2, 2026
+
+Four user-supplied lists matched 90 pending hostnames. Block List Project adult matched 6, Block List Project gambling 83, HaGeZi NSFW 4, and Steven Black's mixed list 6. Matches overlap between lists. The mixed list includes unrelated base categories and supplies no category evidence. The comparison uses exact names, even for upstream files whose consumer semantics may include subdomains.
+
+Independent operator and dated PAGCOR sources qualified three of the matched gambling hostnames for approval. The distribution uses these individually reviewed facts and retains exact-host scope. No upstream entries, rules, lists or source material were copied into the distribution. [Block List Project](https://github.com/blocklistproject/Lists) ? [HaGeZi](https://github.com/hagezi/dns-blocklists) ? [Steven Black](https://github.com/StevenBlack/hosts)

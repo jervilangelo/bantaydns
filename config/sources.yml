@@ -349,3 +349,33 @@ sources:
     last_success: null
     reviewed_at: "2026-12-02"
     checksum: null
+  pagcor-casinos-review:
+    publisher: "PAGCOR Electronic Gaming Licensing Department"
+    url: "https://www.pagcor.ph/regulatory/pdf/App%20Kits/List-of-Registered-Brands-and-Domain-Names-URLs-of-Licensed-Casinos.pdf"
+    kind: "official"
+    enabled: true
+    license: "Individual public facts only; Republic Act 8293 Section 175"
+    license_status: "cleared"
+    permitted_usage: "Cite individually reviewed authorization facts. Excludes republication of the registry and automated promotion."
+    attribution: "PAGCOR Electronic Gaming Licensing Department"
+    format: "PDF table"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
+  okada-play-launch:
+    publisher: "Okada Manila and PhilWeb"
+    url: "https://okadamanila.com/philweb-corporation-and-tiger-resort-leisure-and-entertainment-inc-announce-the-official-commercial-launch-of-okada-play/"
+    kind: "reference"
+    enabled: true
+    license: "Individual public facts only; Republic Act 8293 Section 175"
+    license_status: "cleared"
+    permitted_usage: "Cite individual facts about the product launch and Philippine market. Excludes republication of the announcement."
+    attribution: "Okada Manila and PhilWeb"
+    format: "HTML"
+    extractor_version: null
+    retrieval_cadence: null
+    last_success: null
+    reviewed_at: "2026-12-02"
+    checksum: null
