@@ -10,7 +10,7 @@ from jsonschema import Draft202012Validator
 import pytest
 from referencing import Registry, Resource
 
-from src.build import build_distribution, build_files, dns_lists
+from src.build import build_distribution, build_files, dns_lists, native_dns_files
 from src.release import package_release
 
 
@@ -96,3 +96,22 @@ def test_release_archive_is_reproducible(tmp_path, monkeypatch):
     with ZipFile(archive) as bundle:
         assert bundle.read("domains/combined.txt") == (release / "combined.txt").read_bytes()
         assert bundle.testzip() is None
+
+
+def test_native_resolver_configs_preserve_exact_and_subtree_boundaries():
+    files = native_dns_files("combined", [
+        {"domain": "exact.example.com", "match_scope": "exact-host"},
+        {"domain": "tree.example.com", "match_scope": "domain-subtree"},
+        {"domain": "inside.tree.example.com", "match_scope": "exact-host"},
+    ])
+    rpz = files["rpz/combined.zone"].decode()
+    assert "exact.example.com IN CNAME ." in rpz
+    assert "*.exact.example.com" not in rpz
+    assert "*.tree.example.com IN CNAME ." in rpz
+    dnsmasq = files["dnsmasq/combined.conf"].decode()
+    assert "host-record=exact.example.com,0.0.0.0,::" in dnsmasq
+    assert "address=/tree.example.com/#" in dnsmasq
+    unbound = files["unbound/combined.conf"].decode()
+    assert 'local-zone: "exact.example.com." transparent' in unbound
+    assert 'local-zone: "tree.example.com." always_nxdomain' in unbound
+    assert all(b"inside.tree.example.com" not in payload for payload in files.values())

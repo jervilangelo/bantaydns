@@ -6,14 +6,15 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Establish a professional, recognizable Philippine-focused identity.
 
-- [ ] Verify name use and branding asset rights; confirm the approved descriptor.
-- [ ] Design primary logo, alternatives and a small-size favicon.
-- [ ] Export SVG master and PNG variants, light/dark and monochrome logos.
-- [ ] Establish color palette, typography, iconography and brand usage guidelines.
-- [ ] Produce GitHub README banner and social preview materials.
-- [ ] Define target audiences and marketing/outreach strategy.
-- [ ] Prepare project introduction, launch messaging and developer outreach plan.
-- [ ] Keep all coverage claims evidence-based.
+- [ ] Verify trademark and third-party artwork provenance. The approved descriptor is in use.
+- [x] Preserve the supplied primary mark and deliver stacked, dark-mode and favicon variants.
+- [x] Deliver SVG and PNG variants for light, dark and monochrome use.
+- [x] Document palette, typography and usage in the branding guide.
+- [x] Integrate the theme-aware README lockup and produce the social preview PNG.
+- [ ] Apply the social preview through the GitHub repository settings.
+- [x] Define audiences and release channels in the branding guide.
+- [x] Prepare public README, release notes and developer contribution materials.
+- [x] Base published coverage claims on validated release counts.
 
 **Deliverables:** Branding kit, logos, logo usage guidelines, marketing plan, launch assets, `assets/branding/`.
 
@@ -100,13 +101,13 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 **Goal:** Publish simple, predictable, safe data formats.
 
 - [x] Generate category and combined TXT, CSV and JSON outputs in a versioned local preview.
-- [ ] Generate explicit hosts mappings and scope-safe Adblock rules.
+- [x] Generate explicit hosts mappings and scope-safe AdGuard DNS rules.
 - [x] Generate structured metadata and include its JSON Schema in the local preview.
-- [ ] Publish the preview artifacts and verify unauthenticated access.
+- [x] Publish distribution assets and verify unauthenticated downloads.
 - [x] Generate a deterministic manifest, SHA-256 checksums, attribution and measured statistics.
-- [ ] Document exact-host vs subtree matching and platform limitations.
-- [ ] Provide concise JavaScript and Python consumption examples.
-- [ ] Define immutable versioning, cached consumption and rollback guidance.
+- [x] Document exact-host and subtree matching and format limitations.
+- [x] Provide JavaScript and Python consumption examples.
+- [x] Document immutable versioning, local caching and rollback.
 
 **Deliverables:** `dist/` MVP formats, manifest, integrity file and schema.
 
@@ -116,17 +117,17 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Operate via GitHub using safe, review-gated automation.
 
-- [ ] Schedule daily read-only candidate collection via GitHub Actions (08:00 Asia/Manila target).
-- [ ] Implement opt-in auto-publication only for calibrated, explicitly trusted sources passing all gates.
-- [ ] Automatically stage or propose approved additions without broad delete permissions.
-- [ ] Route uncertain or conflicting candidates to a maintainer review queue.
-- [ ] Run schema, policy and output validations on pull requests.
+- [x] Configure scheduled read-only collection at 08:00 Asia/Manila and verify a manual run.
+- [ ] Calibrate a redistribution-cleared candidate source and enable trusted-source auto-publication only after supervised trials.
+- [ ] Automatically propose approved additions after a source qualifies for trusted automation.
+- [x] Route uncertain or conflicting candidates through local review. Scheduled runs publish only aggregate reports.
+- [x] Run schema, policy and output validation on pull requests and main.
 - [ ] Require maintainer approval for candidate promotions.
-- [ ] Restrict release workflow privileges and pin third-party actions.
-- [ ] Automate deterministic build, checksums, versioned publication and statistics.
-- [ ] Produce added/removed domain change reports and source failure summaries.
-- [ ] Schedule DNS, source reliability and stale-domain reviews.
-- [ ] Test failure preservation, anomaly-stop behavior, allowlist safety and end-to-end release pipeline.
+- [x] Pin workflow actions and isolate write permission in the manually dispatched publish job.
+- [x] Automate deterministic packaging, checksums, immutable publication and statistics from reviewed main.
+- [x] Report additions/removals relative to the previous version and summarize source failures.
+- [x] Schedule weekly DNS and staleness checks and summarize daily source reliability.
+- [x] Test failure preservation, anomaly and allowlist gates, and verify the end-to-end release.
 
 **Deliverables:** `collect.yml`, `validate.yml`, `release.yml`, reports and automated maintenance.
 
@@ -136,13 +137,13 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 
 **Goal:** Ship a verified, developer-ready BantayDNS release.
 
-- [ ] Validate evidence, rights, category content, matching scopes and formats.
-- [ ] Verify public GitHub Raw downloads and immutable release assets.
-- [ ] Publish accurate README statistics, license files and source attributions.
-- [ ] Add domain submission, false-positive, source suggestion and bug issue forms.
-- [ ] Complete concise CONTRIBUTING and consumer instructions.
-- [ ] Release first stable version only if both datasets meet quality criteria.
-- [ ] Publish branding and developer-facing launch materials.
+- [x] Validate evidence, rights, category content, matching scopes and release files.
+- [x] Verify GitHub Raw CSVs and download and checksum immutable assets anonymously.
+- [x] Publish measured counts, license files and source attributions.
+- [x] Provide domain submission, false-positive, source suggestion and bug issue forms.
+- [x] Publish contribution and consumer instructions.
+- [x] Publish the first immutable release with reviewed records in both categories and explicitly limited coverage.
+- [x] Publish branding assets and release documentation.
 
 **Deliverables:** First stable release, public downloadable datasets, community intake system.
 
@@ -155,11 +156,11 @@ No day or time estimates. Each phase has implementation tasks, tangible delivera
 - [ ] Triage contributions, verify new records and resolve false positives.
 - [ ] Re-evaluate domains whose ownership, purpose or DNS state changes.
 - [ ] Expand reputable Philippine research sources and documented coverage.
-- [ ] Compare overlap with selected international blocklists, stating coverage limits.
+- [x] Measure exact-host overlap against two pinned upstream lists and document comparison limits.
 - [ ] Add tested JSONL, RPZ, dnsmasq and Unbound distributions.
 - [ ] Explore upstream contributions and interoperability improvements.
-- [ ] Consider clearly defined new categories and optional GitHub Pages site.
-- [ ] Keep licensing transparency, privacy and zero-cost infrastructure goals.
+- [x] Retain the two categories and use GitHub releases and documentation as the public entry points.
+- [x] Keep source attribution and reuse scopes public and use GitHub-hosted workflows on the public repository.
 
 **Deliverables:** Ongoing audited updates, new formats and coverage reports.
 

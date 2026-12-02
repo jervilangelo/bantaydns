@@ -24,3 +24,13 @@ jobs:
       - run: python main.py validate
       - run: python -m src.release dataset-2000.01.01.1
       - run: cd dist/dataset-2000.01.01.1 && sha256sum --check SHA256SUMS
+      - name: Check resolver configuration syntax
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q bind9-utils dnsmasq-base unbound
+          cd dist/dataset-2000.01.01.1
+          for category in adult gambling combined; do
+            named-checkzone bantaydns.rpz "rpz/$category.zone"
+            dnsmasq --test --conf-file="dnsmasq/$category.conf"
+            unbound-checkconf "unbound/$category.conf"
+          done

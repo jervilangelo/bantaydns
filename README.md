@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/branding/bantaydns-logo.svg" alt="BantayDNS" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/bantaydns-logo-dark.svg">
+    <img src="assets/branding/bantaydns-logo.svg" alt="BantayDNS" width="360">
+  </picture>
 </p>
 
 # BantayDNS
@@ -21,7 +24,7 @@ Philippine relevance requires evidence of local origin or operation, intentional
 
 ## Development status
 
-Phase 4 is complete with a limited reviewed dataset of **1 adult hostname and 2 gambling hostnames**. Phase 5 has started with a local distribution build. The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The public repository contains the reviewed CSVs and their evidence. Other discovery leads stay in the local review queue. Scheduled discovery and a public distribution release remain planned.
+The public dataset contains **1 adult hostname and 2 gambling hostnames**, supported by eight evidence records. This is initial coverage. [Download a versioned dataset](https://github.com/jervilangelo/bantaydns/releases) The CLI normalizes hostnames and validates configuration, schemas, and datasets offline. The repository contains the reviewed CSVs and evidence. Scheduled collection produces aggregate summaries, and maintainers review candidates before releasing dataset changes.
 
 | Directory | Purpose |
 | --- | --- |
@@ -48,10 +51,10 @@ python main.py normalize "HTTPS://Sub.Example.COM/path?from=docs#example"
 python main.py validate
 python main.py collect pagcor-gsa > pagcor-gsa.json
 python main.py review pagcor-gsa.json
-python main.py build dataset-2026.12.02.1
+python main.py build dataset-2026.12.02.3
 ```
 
-The normalization example returns `sub.example.com`. The collect command fetches an official PAGCOR source. The review command combines local batches and reports candidate decisions. The build command creates a versioned local preview with TXT, JSON, CSV, metadata, attribution, and SHA-256 checksums under `dist/`. Consume the hostname arrays and TXT lists using exact matches, or consult metadata for explicit match scope. Rebuilding the same version produces identical files. Use a new revision when inputs change. Invalid hostnames or repository data produce an error and a nonzero exit code.
+The normalization example returns `sub.example.com`. The collect command fetches an official PAGCOR source. The review command combines local batches and reports candidate decisions. The build command creates a versioned local preview with plain hostname lists, structured data, resolver formats, attribution, and SHA-256 checksums under `dist/`. Consume the hostname arrays and TXT lists using exact matches, or consult metadata for explicit match scope. Rebuilding the same version produces identical files. Use a new revision when inputs change. Invalid hostnames or repository data produce an error and a nonzero exit code.
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -62,13 +65,16 @@ python -m pytest
 
 Branding (Phase 0), project initialization (Phase 1), source research (Phase 2), data engineering (Phase 3), initial verified datasets (Phase 4), developer distribution (Phase 5), automation (Phase 6), public release (Phase 7), and community expansion (Phase 8).
 
+- [Download, matching scope and rollback](docs/CONSUMPTION.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Brand assets and usage](assets/branding/README.md)
 - [Source inventory and evidence policy](SOURCES.md)
 - [Master technical blueprint](docs/MASTER_BLUEPRINT.md)
 - [Development phases and completion criteria](docs/DEVELOPMENT_PHASES.md)
 
 ## Contributing
 
-Use GitHub Issues to propose source research, flag a correction, or discuss a classification policy. Provide hostnames and public evidence. Keep explicit media, personal browsing data, and credentials out of submissions. [GitHub Issues](https://github.com/jervilangelo/bantaydns/issues)
+Use the issue forms to propose hostnames or sources, report corrections, or flag tooling problems. Provide public evidence and keep explicit media, personal browsing data and credentials out of submissions. [Issue forms](https://github.com/jervilangelo/bantaydns/issues/new/choose)
 
 ## Licensing
 

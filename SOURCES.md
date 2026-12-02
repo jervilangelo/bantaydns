@@ -62,3 +62,14 @@ The initial review reconciled the gaming registries, the offshore warning, and t
 - Casino, poker, slots and additional hostnames remain leads in the two registries. Affiliates and mirrors require dedicated-use and exact-host evidence before promotion. The e-sabong suspension is regulatory context and supplies no verified hostname. The offshore warning records historical claims, and the live registry’s omissions cannot establish unlicensed status. [PAGCOR regulatory index](https://www.pagcor.ph/regulatory/cegs.php) · [Executive Order No. 9 catalog record](https://naro.law.upd.edu.ph/issuances/68)
 
 Review batches stay local under `reports/phase4/`. The verified set is an initial sample with no coverage claim beyond the published records.
+
+## Published overlap check
+
+Compared all three verified BantayDNS hostnames on December 2, 2026 using exact-host matching against the Block List Project no-IP pornography and gambling files. The source revision was `ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6`. The check normalized input hostnames and skipped malformed or nonpublic entries.
+
+| Comparison file | Unique valid external hostnames | Exact overlap with BantayDNS |
+| --- | ---: | ---: |
+| `porn-nl.txt` | 953,149 | 1 of 3 |
+| `gambling-nl.txt` | 278,854 | 1 of 3 |
+
+Run `python -m src.maintenance compare /path/to/list.txt` on a locally saved no-IP list. Exact overlap does not measure subtree coverage, precision, or uniqueness against other sources. The upstream records were used locally. [Pinned source tree](https://github.com/blocklistproject/Lists/tree/ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6/alt-version)

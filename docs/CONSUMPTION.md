@@ -1,6 +1,6 @@
 # Using a BantayDNS snapshot
 
-Choose a specific tag from [dataset releases](https://github.com/jervilangelo/bantaydns/releases). The archive contains UTF-8 TXT, CSV, JSON, JSONL, Hosts and AdGuard DNS files, plus the manifest, attribution and dated evidence. Use the category that matches your policy.
+Choose a specific tag from [dataset releases](https://github.com/jervilangelo/bantaydns/releases). The archive contains UTF-8 TXT, CSV, JSON, JSONL, Hosts and AdGuard DNS files, plus the manifest, attribution and dated evidence. Revisions from `dataset-2026.12.02.3` also include native resolver formats. Use the category that matches your policy.
 
 ## Matching and file formats
 
@@ -12,6 +12,12 @@ Choose a specific tag from [dataset releases](https://github.com/jervilangelo/ba
 | `adblock/*.txt` | AdGuard DNS filter syntax. An anchored hostname regex blocks an exact hostname. A double-pipe rule blocks the explicitly approved subtree. |
 
 Confirm your consumer’s hostname matching behavior before enabling a new format. Some clients treat bare names as subtrees. The AdGuard DNS file targets DNS filtering syntax, and browser extensions have separate syntax. [AdGuard DNS syntax reference](https://adguard-dns.io/kb/general/dns-filtering-syntax/)
+
+| `rpz/*.zone` | BIND response policy zone data. Load as a local primary zone and opt in to it with `response-policy`. Use `bantaydns.rpz` as the zone name and replace the zone serial when updating an existing deployment. |
+| `dnsmasq/*.conf` | Include with `conf-file`. Exact rules provide A and AAAA sinkhole answers, and `address` covers approved subtrees. |
+| `unbound/*.conf` | Include at the top level. Exact hosts use transparent zones with A and AAAA sinkhole answers. Approved subtrees return NXDOMAIN. |
+
+Resolver-specific files are alternatives. Choose one category file for a deployment. Check precedence against existing policies before applying an update.
 
 ## Local use
 

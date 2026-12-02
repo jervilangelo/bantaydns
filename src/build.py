@@ -32,17 +32,58 @@ def csv_bytes(rows: list[dict], fields: list[str]) -> bytes:
     return stream.getvalue().encode("utf-8")
 
 
-def dns_lists(rows: list[dict]) -> tuple[bytes, bytes]:
+def matching_scopes(rows: list[dict]) -> dict[str, bool]:
     scopes = {}
     for row in rows:
         name = row["domain"]
         scopes[name] = scopes.get(name, False) or row["match_scope"] == "domain-subtree"
+    return dict(sorted(scopes.items()))
+
+
+def dns_lists(rows: list[dict]) -> tuple[bytes, bytes]:
+    scopes = matching_scopes(rows)
     hosts = "".join(f"0.0.0.0 {name}\n" for name in sorted(scopes))
     rules = "".join(
         f"||{name}^\n" if scopes[name] else f"/^{name.replace('.', r'\.')}$/\n"
         for name in sorted(scopes)
     )
     return hosts.encode("ascii"), rules.encode("ascii")
+
+
+def native_dns_files(category: str, rows: list[dict]) -> dict[str, bytes]:
+    scopes = matching_scopes(rows)
+    rpz = [
+        "$TTL 60",
+        "@ IN SOA localhost. hostmaster.localhost. (1 60 60 86400 60)",
+        "@ IN NS localhost.",
+    ]
+    dnsmasq = []
+    unbound = ["server:"]
+    for name, subtree in scopes.items():
+        # A nested Unbound zone could override its broader blocking ancestor.
+        labels = name.split(".")
+        if any(scopes.get(".".join(labels[index:])) for index in range(1, len(labels))):
+            continue
+        rpz.append(f"{name} IN CNAME .")
+        if subtree:
+            rpz.append(f"*.{name} IN CNAME .")
+            dnsmasq.append(f"address=/{name}/#")
+            unbound.append(f'  local-zone: "{name}." always_nxdomain')
+        else:
+            dnsmasq.append(f"host-record={name},0.0.0.0,::")
+            unbound.extend((
+                f'  local-zone: "{name}." transparent',
+                f'  local-data: "{name}. 60 IN A 0.0.0.0"',
+                f'  local-data: "{name}. 60 IN AAAA ::"',
+            ))
+    return {
+        path: ("\n".join(lines) + "\n").encode("ascii")
+        for path, lines in (
+            (f"rpz/{category}.zone", rpz),
+            (f"dnsmasq/{category}.conf", dnsmasq),
+            (f"unbound/{category}.conf", unbound),
+        )
+    }
 
 
 def build_files(root: Path, version: str) -> dict[str, bytes]:
@@ -69,6 +110,7 @@ def build_files(root: Path, version: str) -> dict[str, bytes]:
         files[f"json/{category}.json"] = json_bytes(hostnames)
         files[f"csv/{category}.csv"] = csv_bytes(rows, fields)
         files[f"hosts/{category}.txt"], files[f"adblock/{category}.txt"] = dns_lists(rows)
+        files.update(native_dns_files(category, rows))
     files["json/metadata.json"] = json_bytes({"domains": domains, "evidence": evidence})
     files["jsonl/metadata.jsonl"] = "".join(
         json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n"
