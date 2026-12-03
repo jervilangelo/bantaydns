@@ -1,81 +1,139 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/bantaydns-logo-dark.svg">
-    <img src="assets/branding/bantaydns-logo.svg" alt="BantayDNS" width="360">
-  </picture>
+  <a href="https://jervilangelo.github.io/bantaydns/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/branding/bantaydns-logo-dark.svg">
+      <img src="assets/branding/bantaydns-logo.svg" alt="BantayDNS" width="360">
+    </picture>
+  </a>
 </p>
 
-# BantayDNS
+<h1 align="center">BantayDNS</h1>
 
 **An open-source DNS blocklist tailored to the Filipino digital landscape.**
 
 BantayDNS aims to identify pornography, online gambling, and other website content contrary to biblical standards of morality. It provides a foundation for domain data that developers, researchers, network administrators, and filtering projects can use in their own tools.
 
-## Scope
+<p align="center">
+  <a href="https://github.com/jervilangelo/bantaydns/actions/workflows/validate.yml"><img alt="Repository validation" src="https://github.com/jervilangelo/bantaydns/actions/workflows/validate.yml/badge.svg?branch=main"></a>
+  <br>
+  <a href="LICENSE">MIT software</a> ·
+  <a href="LICENSE-DATA">CC0 original data</a> ·
+  <a href="https://github.com/jervilangelo/bantaydns/releases">Free dataset downloads</a>
+</p>
 
-| Category | Coverage |
+<p align="center">
+  <a href="https://jervilangelo.github.io/bantaydns/">Website</a> ·
+  <a href="#download-dataset">Download Dataset</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="#contributing">Contribute</a>
+</p>
+
+## About BantayDNS
+
+BantayDNS was created to give people freely accessible filtering data and help communities build tools for healthier, more responsible internet use. Christian convictions guide the project’s purpose. Anyone can use the data, including projects outside the Philippines, subject to the applicable licenses.
+
+- **Developers and filtering projects** can integrate the lists into applications, browser extensions, security tools, and existing filters.
+- **Researchers** can use the classifications and source references to study coverage, provenance, and overlap with other lists.
+- **Network administrators** can choose an output for their DNS or network filtering tool.
+- **Individuals and communities** can use the lists with a compatible filter to set boundaries online.
+
+## Dataset coverage
+
+| Collection | What it contains |
 | --- | --- |
-| Adult | Dedicated pornography sites, explicit streaming and subscriptions, forums, distributors, and affiliates |
-| Gambling | Licensed and unlicensed online casinos, sports betting, e-sabong, bingo, poker, slots, lottery betting, cryptocurrency gambling, and dedicated affiliates and mirrors |
+| **Philippine Adult, Gambling, and Combined** | Independently reviewed hostnames with documented Philippine origin, targeting, or prevalence. |
+| **Global Adult and Gambling** | Maintainer-supplied entries and eligible upstream sources. Global Combined joins the two categories. |
+| **Expanded Combined** | The deduplicated union of Philippine, maintainer-supplied, and eligible international adult and gambling entries. |
+| **Global NSFW** | A separate HaGeZi collection with upstream classification and GPL-3.0 terms. |
 
-PAGCOR authorization is recorded as metadata. Licensed gambling remains in scope. Government and regulatory sites, legitimate education and health resources, addiction recovery services, banking and payments, and shared or general-purpose infrastructure are protected from blanket blocking.
+BantayDNS normalizes and deduplicates hostnames, records source attribution, and checks matching scope and protected names. Verified Philippine records include dated evidence. PAGCOR authorization is recorded where supported and does not exempt a gambling hostname from inclusion. [Source inventory and evidence policy](SOURCES.md)
 
-Philippine relevance requires evidence of local origin or operation, intentional targeting of Filipino audiences, or significant use among Filipino audiences. A `.ph` suffix or local accessibility alone cannot establish relevance.
+## Download Dataset
 
-## Development status
+Start with **Expanded Combined** for wider adult and gambling coverage, or **Philippine Combined** for independently verified local coverage. The website shows the current dataset counts, matching scope, and download sizes. [Download selector](https://jervilangelo.github.io/bantaydns/#downloads) · [Versioned releases](https://github.com/jervilangelo/bantaydns/releases)
 
-BantayDNS publishes independently verified Philippine lists and wider coverage from maintainer entries and eligible international sources. The website reads the released metadata for the latest counts, sizes, and download options. [BantayDNS website](https://jervilangelo.github.io/bantaydns/) ? [Versioned downloads](https://github.com/jervilangelo/bantaydns/releases)
+| Dataset | TXT | JSON | CSV |
+| --- | --- | --- | --- |
+| Expanded Combined | [Download](https://github.com/jervilangelo/bantaydns/releases/latest/download/expanded-combined.txt) | [Download](https://github.com/jervilangelo/bantaydns/releases/latest/download/expanded-combined.json) | [Download](https://github.com/jervilangelo/bantaydns/releases/latest/download/expanded-combined.csv) |
+| Philippine Combined | [Download](https://github.com/jervilangelo/bantaydns/releases/latest/download/philippine-combined.txt) | [Download](https://github.com/jervilangelo/bantaydns/releases/latest/download/philippine-combined.json) | [Download](https://github.com/jervilangelo/bantaydns/releases/latest/download/philippine-combined.csv) |
 
-| Directory | Purpose |
+| Format | Use |
 | --- | --- |
-| `config/` | Classification vocabulary and exclusions, source registry, allowlist, and hybrid discovery settings |
-| `schemas/` | JSON Schemas for domain, candidate, evidence, configuration and the planned release manifest |
-| `data/pending/` and `data/verified/` | Separate candidate and reviewed domain records, each with its own evidence table |
-| `src/` and `tests/` | Normalization, deduplication, local validation and offline tests |
+| TXT and JSON | Flat lists for exact-host matching. Subtree-only entries are omitted. |
+| CSV and JSONL | Structured records with source IDs and matching scope. |
+| Hosts | Explicit IPv4 sinkhole mappings for individual hostnames. |
+| AdGuard DNS | DNS filtering rules that encode exact-host or subtree scope. |
+| BIND RPZ, dnsmasq, and Unbound | Resolver-specific files for compatible deployments. |
 
-CSV array cells use JSON arrays and nullable cells use empty text. The record key is `(domain, category)`. The `source_ids` field points to evidence IDs. Each evidence row has a source ID, a public locator, a dated claim, and a redistribution status. Verified records require evidence for classification and for each Philippine relevance type claimed. DNS status records a separate observation. Match scope is explicit. Subtree scope requires additional review evidence. Unknown sources default to manual review and automatic publication is disabled.
+BantayDNS supplies filtering data. To enable filtering, configure a compatible tool or use the data in your own implementation. Check how your tool handles subdomains before importing. [Matching, checksums, and rollback](docs/CONSUMPTION.md)
 
-## Local setup
+### Try an exact-host lookup
 
-With Python 3.12, run from the repository root.
+This Python example reads a pinned public Philippine dataset. Change the hostname to test your own input. Applications should cache the downloaded file and verify its checksum before replacing a known-good copy.
 
-```bash
+~~~python
+import json
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+
+url = (
+    "https://github.com/jervilangelo/bantaydns/releases/download/"
+    "dataset-2026.12.02.6/philippine-combined.json"
+)
+with urlopen(url, timeout=15) as response:
+    blocked = set(json.load(response))
+
+hostname = urlsplit("https://sub.example.com/path").hostname
+canonical = hostname.rstrip(".").encode("idna").decode("ascii").lower()
+print(canonical in blocked)
+~~~
+
+## Documentation
+
+- [Consumer guide](docs/CONSUMPTION.md) covers formats, integrity checks, and rollback.
+- [Source inventory](SOURCES.md) covers evidence, attribution, and redistribution.
+- [Contributing guide](CONTRIBUTING.md) covers review and local development.
+
+<details>
+<summary>Local setup and validation</summary>
+
+Use Python 3.12 from the repository root. Activate the virtual environment with <code>source .venv/bin/activate</code> on macOS or Linux, or <code>.\.venv\Scripts\Activate.ps1</code> in PowerShell.
+
+~~~bash
 python -m venv .venv
-# macOS and Linux
-source .venv/bin/activate
-# Windows PowerShell instead
-# .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python main.py --help
-python main.py normalize "HTTPS://Sub.Example.COM/path?from=docs#example"
-python main.py validate
-python main.py collect pagcor-gsa > pagcor-gsa.json
-python main.py review pagcor-gsa.json
-python main.py build dataset-2026.12.02.3
-```
-
-The normalization example returns `sub.example.com`. The collect command fetches an official PAGCOR source. The review command combines local batches and reports candidate decisions. The build command creates a versioned local preview with plain hostname lists, structured data, resolver formats, attribution, and SHA-256 checksums under `dist/`. Consume the hostname arrays and TXT lists using exact matches, or consult metadata for explicit match scope. Rebuilding the same version produces identical files. Use a new revision when inputs change. Invalid hostnames or repository data produce an error and a nonzero exit code.
-
-```bash
+# Activate the environment before running the remaining commands.
 python -m pip install -r requirements-dev.txt
-python -m pytest
-```
+python main.py normalize "https://Sub.Example.COM/path"
+python main.py validate
+python -m pytest -q
+python main.py build dataset-2000.01.01.1
+~~~
 
-## Roadmap and documentation
+The build writes the Philippine-verified distribution under <code>dist/</code>. The example tag is for a local test build. Canonical records and their evidence live in <code>data/verified/</code>, nominations and working records in <code>data/maintainer/</code> and <code>data/pending/</code>, and validation contracts in <code>config/</code> and <code>schemas/</code>.
 
-Branding (Phase 0), project initialization (Phase 1), source research (Phase 2), data engineering (Phase 3), initial verified datasets (Phase 4), developer distribution (Phase 5), automation (Phase 6), public release (Phase 7), and community expansion (Phase 8).
-
-- [Download, matching scope and rollback](docs/CONSUMPTION.md)
-- [Contribution guide](CONTRIBUTING.md)
-- [Brand assets and usage](assets/branding/README.md)
-- [Source inventory and evidence policy](SOURCES.md)
-- [Master technical blueprint](docs/MASTER_BLUEPRINT.md)
-- [Development phases and completion criteria](docs/DEVELOPMENT_PHASES.md)
+</details>
 
 ## Contributing
 
-Use the issue forms to propose hostnames or sources, report corrections, or flag tooling problems. Provide public evidence and keep explicit media, personal browsing data and credentials out of submissions. [Issue forms](https://github.com/jervilangelo/bantaydns/issues/new/choose)
+Suggestions, corrections, integration improvements, and bug reports are welcome. For dataset changes, include the exact hostname and dated public evidence. Keep explicit material, credentials, and private browsing history out of public issues.
+
+[Suggest a hostname](https://github.com/jervilangelo/bantaydns/issues/new?template=domain-submission.yml) · [Report a false positive](https://github.com/jervilangelo/bantaydns/issues/new?template=false-positive.yml) · [Suggest a source or report a bug](https://github.com/jervilangelo/bantaydns/issues/new/choose) · [Contribution guide](CONTRIBUTING.md)
+
+If you find the dataset useful, consider [starring BantayDNS on GitHub](https://github.com/jervilangelo/bantaydns).
 
 ## Licensing
 
-Original software is available under the [MIT License](LICENSE). Original dataset contributions are dedicated under [CC0 1.0 Universal](LICENSE-DATA) to the extent contributors hold the necessary rights. Third-party material remains subject to its own terms. Branding assets are outside these grants.
+| Material | Applicable terms |
+| --- | --- |
+| Original software | [MIT License](LICENSE) |
+| Original dataset contributions | [CC0 1.0 Universal](LICENSE-DATA), to the extent contributors hold the necessary rights |
+| Third-party data and materials | The respective upstream terms and attribution notices in [SOURCES.md](SOURCES.md) and the release |
+| Branding assets | Outside the software and dataset license grants. See the [branding guide](assets/branding/README.md). |
+
+## About the Developer
+
+**BantayDNS was developed by Jervil Angelo De Leon.** It’s an independent open-source initiative to make useful filtering data freely accessible to developers and the wider community. You’re welcome to explore my other projects and connect with me.
+
+[Portfolio](https://jervilangelo.online/) · [GitHub](https://github.com/jervilangelo) · [LinkedIn](https://www.linkedin.com/in/jervilangelo/)
+
+**Soli Deo Gloria!**
