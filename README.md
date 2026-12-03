@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://jervilangelo.github.io/bantaydns/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/branding/bantaydns-logo-dark.svg">
-      <img src="assets/branding/bantaydns-logo.svg" alt="BantayDNS" width="360">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/branding/bantaydns-logo-dark-animated.gif">
+      <img src="assets/branding/bantaydns-logo-animated.gif" alt="BantayDNS" width="360">
     </picture>
   </a>
 </p>
