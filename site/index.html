@@ -1,16 +1,32 @@
 <!doctype html>
-<html lang="en" data-type="software">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An open-source DNS blocklist tailored to the Philippine digital landscape.">
+  <meta name="description" content="Download BantayDNS, a free, open-source DNS blocklist for the Philippines with pornography and online gambling datasets for Pi-hole, AdGuard Home, and other DNS tools.">
   <meta name="theme-color" content="#14212b">
-  <meta name="page-type" content="software">
-  <meta name="site-kind" content="software">
-  <title>BantayDNS</title>
+  <title>BantayDNS | Free, Open-Source DNS Blocklist for the Philippines</title>
+  <link rel="canonical" href="https://jervilangelo.github.io/bantaydns/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BantayDNS">
+  <meta property="og:locale" content="en_PH">
+  <meta property="og:url" content="https://jervilangelo.github.io/bantaydns/">
+  <meta property="og:title" content="BantayDNS | Free, Open-Source DNS Blocklist for the Philippines">
+  <meta property="og:description" content="Download BantayDNS, a free, open-source DNS blocklist for the Philippines with pornography and online gambling datasets for Pi-hole, AdGuard Home, and other DNS tools.">
+  <meta property="og:image" content="https://jervilangelo.github.io/bantaydns/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BantayDNS logo and the words Free, open-source DNS blocklist for the Philippines">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BantayDNS | Free, Open-Source DNS Blocklist for the Philippines">
+  <meta name="twitter:description" content="Download BantayDNS, a free, open-source DNS blocklist for the Philippines with pornography and online gambling datasets for Pi-hole, AdGuard Home, and other DNS tools.">
+  <meta name="twitter:image" content="https://jervilangelo.github.io/bantaydns/social-preview.png">
+  <meta name="twitter:image:alt" content="BantayDNS logo and the words Free, open-source DNS blocklist for the Philippines">
   <link rel="icon" href="./branding/favicon.ico">
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="icon" type="image/svg+xml" href="./branding/bantaydns-icon.svg">
+  <link rel="stylesheet" href="./style.css?v=3">
   <script defer src="./site.js?v=2"></script>
+  <!-- search-structured-data -->
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,12 +38,12 @@
   <main id="main">
     <section class="hero" id="home" data-enter><div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>An open-source DNS blocklist tailored to the Philippine digital landscape.</h1>
-        <p>A free, continuously maintained DNS blocklist designed to help individuals, families, and communities filter pornography and online gambling websites, including emerging domains relevant to the Philippines.</p>
+        <h1>BantayDNS, an open-source DNS blocklist for the Philippines</h1>
+        <p>Download free pornography and online gambling domain datasets for DNS filtering. BantayDNS includes independently verified Philippine domains and broader international lists.</p>
         <div class="actions"><a class="button" href="#downloads">Download Blocklist</a><a class="button outline" href="https://github.com/jervilangelo/bantaydns">View on GitHub</a></div>
       </div>
       <section class="status" aria-labelledby="status-heading">
-        <div class="status-head"><h2 id="status-heading">Current dataset</h2><p id="release-state" aria-live="polite">Loading dataset statistics…</p></div>
+        <div class="status-head"><h2 id="status-heading">Current dataset</h2><p id="release-state" aria-live="polite"><a href="https://github.com/jervilangelo/bantaydns/releases/latest">Latest release</a></p></div>
         <div class="signal" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         <dl id="stats" hidden>
           <div><dt>Total unique hostnames</dt><dd id="total"></dd></div>
@@ -39,7 +55,7 @@
       </section>
     </div></section>
     <section class="wrap section" id="downloads">
-      <div class="intro"><h2>Downloads</h2><p>Choose a dataset and a format for your DNS filtering tool.</p></div>
+      <div class="intro"><h2>Downloads</h2><p>Choose a dataset and a format for your DNS filtering tool. You can also <a href="https://github.com/jervilangelo/bantaydns/releases/latest">download files from the latest release</a>.</p></div>
       <div class="download-grid">
         <section class="download" aria-label="Dataset selector">
           <div class="selects"><label for="dataset">Dataset<select id="dataset" disabled></select></label><label for="format">Format<select id="format" disabled></select></label></div>
@@ -53,11 +69,12 @@
           <dl><dt>Pi-hole</dt><dd>Use TXT and check how your configuration matches hostnames.</dd><dt>AdGuard Home and compatible DNS tools</dt><dd>Use AdGuard DNS rules for explicit scope. Hosts files cover individual names.</dd><dt>BIND, dnsmasq, Unbound</dt><dd>Choose the resolver’s native format and verify it against your existing local policy.</dd><dt>Custom tools and browser extensions</dt><dd>Use JSON, CSV or JSONL with your own matcher. Extensions have their own import requirements.</dd></dl>
         </section>
       </div>
+      <!-- search-dataset-catalog -->
     </section>
     <section id="about" class="section about"><div class="wrap text">
       <div class="mission">
       <h2>About BantayDNS</h2>
-      <p>BantayDNS is a free and open-source DNS blocklist created to help individuals, families, and communities establish healthier boundaries in their digital lives. It focuses on pornography and online gambling, with particular attention to domains relevant to the Philippines.</p>
+      <p><a href="https://github.com/jervilangelo">Jervil Angelo De Leon</a> created BantayDNS for individuals, families, and communities. Developers, researchers, and network administrators can reuse its domain data in internet content filtering tools or research.</p>
       <h3>Our motivation</h3>
       <p>BantayDNS grew out of a desire to encourage responsible internet use and set boundaries against content and activities contrary to biblical standards of what is good. The project is rooted in Christian convictions and freely available to anyone who finds it useful.</p>
       </div>

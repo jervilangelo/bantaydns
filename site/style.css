@@ -54,6 +54,7 @@ h3 { font-size: 1.25rem; }
 .status h2 { font-size: 1.15rem; color: var(--ivory); letter-spacing: -.01em; }
 .status p { color: #d2e0d6; overflow-wrap: anywhere; font-size: .875rem; }
 .status-head p { font-family: var(--mono); font-size: .8rem; }
+.status-head a { color: inherit; }
 .signal { position: relative; display: flex; align-items: center; justify-content: space-between; height: 32px; margin-block: .9rem .35rem; }
 .signal::before { content: ""; position: absolute; inset: calc(50% - .5px) 0 auto; height: 1px; background: #648679; }
 .signal::after { content: ""; position: absolute; top: calc(50% - 1px); left: 0; width: 18%; height: 2px; background: var(--gold); opacity: 0; }
@@ -74,6 +75,11 @@ dl, dd { margin: 0; }
 .intro p, .text p { margin-top: .75rem; }
 .download-grid { gap: clamp(1.8rem, 5vw, 5rem); align-items: start; }
 .download { border: 1px solid var(--line); padding: clamp(1rem, 2.7vw, 2rem); }
+.dataset-catalog { margin-top: 2rem; }
+.dataset-catalog > p { margin: .55rem 0 1rem; color: var(--sub); }
+.dataset-catalog details { border-top: 1px solid var(--line); }
+.dataset-catalog summary { padding-block: .65rem; cursor: pointer; color: var(--green); font-weight: 650; }
+.dataset-catalog ul { padding-inline-start: 1.5rem; }
 .selects { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
 label { display: block; font-weight: 650; color: var(--green); }
 select, input { display: block; width: 100%; min-height: 46px; margin-top: .35rem; color: var(--ink); background: white; border: 1px solid #879a92; border-radius: .25rem; padding: .55rem .65rem; font: inherit; }
