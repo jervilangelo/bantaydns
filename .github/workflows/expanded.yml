@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: "3.12"
+          python-version-file: .python-version
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest -q
       - name: Restore the last published source state and build the update
